@@ -1,0 +1,6 @@
+{
+  "name": "Suitcase Voiceover Studio",
+  "description": "Audiobook voiceover production studio for generating, auditioning, and mastering the 12-take Suitcase narration with Gemini TTS.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

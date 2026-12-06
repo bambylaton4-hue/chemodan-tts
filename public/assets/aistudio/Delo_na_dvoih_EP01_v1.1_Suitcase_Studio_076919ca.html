@@ -1,0 +1,1759 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Дело на двоих · EP01_v1.1 — Студия озвучивания «Чемодан»</title>
+<style>
+  :root {
+    --bg: #0f1117;
+    --surface: #171a23;
+    --surface-2: #1e222f;
+    --border: #2a3042;
+    --text: #e6e9f2;
+    --muted: #98a2b3;
+    --accent: #f59e0b;
+    --accent-soft: rgba(245, 158, 11, 0.14);
+    --blue: #38bdf8;
+    --blue-soft: rgba(56, 189, 248, 0.14);
+    --red: #f87171;
+    --red-soft: rgba(248, 113, 113, 0.15);
+    --purple: #c084fc;
+    --purple-soft: rgba(192, 132, 252, 0.15);
+    --green: #34d399;
+    --green-soft: rgba(52, 211, 153, 0.14);
+    --pink: #f472b6;
+    --pink-soft: rgba(244, 114, 182, 0.15);
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.55;
+  }
+  .container {
+    max-width: 1380px;
+    margin: 0 auto;
+    padding: 24px 20px 64px;
+  }
+  header.hero {
+    background: linear-gradient(135deg, #1a1f2e 0%, #141720 100%);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 24px 28px;
+    margin-bottom: 24px;
+  }
+  .hero-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 16px;
+  }
+  .kicker {
+    font-size: 12px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--accent);
+    font-weight: 700;
+    margin-bottom: 6px;
+  }
+  h1 {
+    margin: 0 0 8px;
+    font-size: 28px;
+    line-height: 1.2;
+  }
+  .subtitle {
+    color: var(--muted);
+    font-size: 14px;
+    margin: 0;
+  }
+  .stats-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 18px;
+  }
+  .stat-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 10px 14px;
+    min-width: 140px;
+  }
+  .stat-val {
+    font-size: 18px;
+    font-weight: 700;
+    color: #fff;
+  }
+  .stat-lbl {
+    font-size: 12px;
+    color: var(--muted);
+  }
+  .progress-wrap {
+    min-width: 220px;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 16px;
+  }
+  .progress-bar-bg {
+    height: 8px;
+    background: #0b0d12;
+    border-radius: 99px;
+    overflow: hidden;
+    margin-top: 8px;
+  }
+  .progress-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: var(--green);
+    transition: width 0.25s ease;
+  }
+
+  /* Studio Casting Card */
+  .studio-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 20px 24px;
+    margin-bottom: 24px;
+  }
+  .section-title {
+    font-size: 16px;
+    font-weight: 700;
+    margin: 0 0 14px;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  .voices-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 14px;
+    margin-bottom: 18px;
+  }
+  .voice-box {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 14px 16px;
+  }
+  .voice-box.recommended {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px rgba(245, 158, 11, 0.25);
+  }
+  .voice-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .voice-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 99px;
+    font-weight: 700;
+  }
+  .tag-rec { background: var(--accent-soft); color: var(--accent); }
+  .tag-alt { background: var(--blue-soft); color: var(--blue); }
+  .voice-desc {
+    font-size: 13px;
+    color: var(--muted);
+    margin: 0;
+  }
+  .global-prompt-box {
+    background: #11141c;
+    border: 1px dashed var(--border);
+    border-radius: 10px;
+    padding: 14px 16px;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+  }
+  .global-prompt-text {
+    font-size: 13px;
+    color: #d1d5db;
+    flex: 1;
+    min-width: 260px;
+  }
+
+  /* Nav bar */
+  .quick-nav {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-bottom: 20px;
+    position: sticky;
+    top: 0;
+    z-index: 20;
+    background: rgba(15, 17, 23, 0.92);
+    backdrop-filter: blur(8px);
+    padding: 10px 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-pill {
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 600;
+    transition: all 0.15s;
+  }
+  .nav-pill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+  .nav-pill.done {
+    border-color: var(--green);
+    color: var(--green);
+  }
+
+  /* Take Cards */
+  .take-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .take-card.is-done {
+    border-color: rgba(52, 211, 153, 0.45);
+  }
+  .take-header {
+    padding: 16px 20px;
+    background: var(--surface-2);
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+  }
+  .take-title-group {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .done-check {
+    display: inline-flex;
+    align-items: center;
+    cursor: pointer;
+  }
+  .done-check input {
+    width: 20px;
+    height: 20px;
+    accent-color: var(--green);
+    cursor: pointer;
+  }
+  .take-kicker {
+    font-size: 15px;
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .take-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+  .pill {
+    font-size: 12px;
+    background: rgba(255,255,255,0.06);
+    padding: 2px 8px;
+    border-radius: 6px;
+    color: #e2e8f0;
+  }
+  .pill-muted {
+    color: var(--muted);
+  }
+  .take-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .btn {
+    border: none;
+    border-radius: 8px;
+    padding: 9px 14px;
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.1s, opacity 0.15s;
+  }
+  .btn:active { transform: scale(0.98); }
+  .btn-primary {
+    background: var(--accent);
+    color: #111;
+  }
+  .btn-secondary {
+    background: #2a3144;
+    color: #e6e9f2;
+    border: 1px solid #39425c;
+  }
+  .btn-copied {
+    background: var(--green) !important;
+    color: #09130f !important;
+  }
+
+  .take-prompt-bar {
+    padding: 10px 20px;
+    background: rgba(245, 158, 11, 0.06);
+    border-bottom: 1px solid var(--border);
+    font-size: 13px;
+  }
+  .prompt-label {
+    color: var(--accent);
+    font-weight: 700;
+    margin-right: 6px;
+  }
+  .prompt-text {
+    color: #d6dae6;
+  }
+
+  .take-grid {
+    display: grid;
+    grid-template-columns: 1.15fr 0.85fr;
+  }
+  @media (max-width: 960px) {
+    .take-grid { grid-template-columns: 1fr; }
+  }
+  .text-pane {
+    padding: 18px 20px;
+    border-right: 1px solid var(--border);
+  }
+  @media (max-width: 960px) {
+    .text-pane { border-right: none; border-bottom: 1px solid var(--border); }
+  }
+  .dir-pane {
+    padding: 18px 20px;
+    background: #13161f;
+  }
+  .pane-label {
+    font-size: 11px;
+    letter-spacing: 0.07em;
+    font-weight: 700;
+    color: var(--muted);
+    margin-bottom: 12px;
+  }
+  .clean-text {
+    margin: 0;
+    white-space: pre-wrap;
+    font-family: Georgia, "Times New Roman", serif;
+    font-size: 15px;
+    line-height: 1.65;
+    color: #eef1f7;
+    background: #0d0f15;
+    border: 1px solid #232838;
+    border-radius: 10px;
+    padding: 16px 18px;
+    max-height: 540px;
+    overflow-y: auto;
+  }
+  .cues-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+  .cue-item {
+    background: var(--surface-2);
+    border-left: 3px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 12px;
+  }
+  .cue-irony { border-left-color: var(--accent); }
+  .cue-low { border-left-color: var(--blue); }
+  .cue-high { border-left-color: var(--pink); }
+  .cue-shout { border-left-color: var(--red); }
+  .cue-whisper { border-left-color: var(--purple); }
+  .cue-pause { border-left-color: #94a3b8; }
+  .cue-pace { border-left-color: #60a5fa; }
+  .cue-sfx { border-left-color: var(--green); }
+  .cue-capcut { border-left-color: #facc15; background: rgba(250, 204, 21, 0.07); }
+
+  .cue-header {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 5px;
+  }
+  .badge {
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 0.04em;
+    padding: 2px 7px;
+    border-radius: 4px;
+    text-transform: uppercase;
+  }
+  .badge-irony { background: var(--accent-soft); color: var(--accent); }
+  .badge-low { background: var(--blue-soft); color: var(--blue); }
+  .badge-high { background: var(--pink-soft); color: var(--pink); }
+  .badge-shout { background: var(--red-soft); color: var(--red); }
+  .badge-whisper { background: var(--purple-soft); color: var(--purple); }
+  .badge-pause { background: rgba(148,163,184,0.18); color: #cbd5e1; }
+  .badge-pace { background: rgba(96,165,250,0.16); color: #93c5fd; }
+  .badge-sfx { background: var(--green-soft); color: var(--green); }
+  .badge-capcut { background: rgba(250, 204, 21, 0.22); color: #fde047; }
+
+  .cue-quote {
+    font-size: 13px;
+    font-weight: 600;
+    color: #fff;
+  }
+  .cue-note {
+    font-size: 13px;
+    color: #b7c0d1;
+  }
+
+  /* Reference Grids */
+  .chars-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+  }
+  .char-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 12px 14px;
+  }
+  .char-name { font-weight: 700; color: #fff; font-size: 14px; }
+  .char-role { font-size: 12px; color: var(--accent); margin-bottom: 6px; }
+  .char-desc { font-size: 13px; color: var(--muted); }
+
+  .accents-wrap {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .accent-chip {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 6px 12px;
+    font-size: 13px;
+    color: #d1d5db;
+  }
+
+  table.capcut-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 13px;
+  }
+  table.capcut-table th, table.capcut-table td {
+    text-align: left;
+    padding: 10px 12px;
+    border-bottom: 1px solid var(--border);
+  }
+  table.capcut-table th {
+    color: var(--muted);
+    font-size: 11px;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+  }
+  .capcut-pill {
+    display: inline-block;
+    background: rgba(250, 204, 21, 0.16);
+    color: #fde047;
+    border: 1px solid rgba(250, 204, 21, 0.35);
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 12px;
+  }
+  .verify-banner {
+    background: rgba(52, 211, 153, 0.1);
+    border: 1px solid rgba(52, 211, 153, 0.35);
+    color: var(--green);
+    border-radius: 10px;
+    padding: 12px 16px;
+    font-size: 13px;
+    margin-top: 20px;
+  }
+</style>
+</head>
+<body>
+<div class="container">
+
+  <header class="hero">
+    <div class="hero-top">
+      <div>
+        <div class="kicker">ДЕЛО НА ДВОИХ · РЕЧЕНСК, ЛЕТО 2019 · EP01_v1.1</div>
+        <h1>Кто сдал отдел полиции посуточно?</h1>
+        <p class="subtitle">Режиссёрский лист озвучки для студии «Чемодан» (Suitcase Studio / Gemini TTS) + привязка плашек CapCut</p>
+      </div>
+      <div class="progress-wrap">
+        <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:600;">
+          <span>Прогресс записи</span>
+          <span id="progress-label">0 / 8 дублей</span>
+        </div>
+        <div class="progress-bar-bg"><div class="progress-bar-fill" id="progress-fill"></div></div>
+      </div>
+    </div>
+    <div class="stats-row">
+      <div class="stat-box"><div class="stat-val">8 дублей</div><div class="stat-lbl">Укладывается в лимит 10/сут (+2 в запас)</div></div>
+      <div class="stat-box"><div class="stat-val">22 461</div><div class="stat-lbl">Символов (2 624–2 889 в дубле)</div></div>
+      <div class="stat-box"><div class="stat-val">3 536</div><div class="stat-lbl">Слов в мастер-тексте v1.1</div></div>
+      <div class="stat-box"><div class="stat-val">~23–25 мин</div><div class="stat-lbl">Оценка хронометража с паузами</div></div>
+    </div>
+  </header>
+
+  <section class="studio-card">
+    <h2 class="section-title">🎙️ Рекомендуемые голоса в Suitcase Studio (Gemini TTS) под иронию</h2>
+    <div class="voices-grid">
+      <div class="voice-box recommended">
+        <div class="voice-name">Kore <span class="voice-tag tag-rec">Выбор №1 · Женский</span></div>
+        <p class="voice-desc">Уверенный, плотный, слегка дерзкий голос. Идеально держит сухую иронию, быстрые подколы Сони и стальную краткость Зубовой. Уже проверен в твоей студии «Чемодан» — минимальный риск сжечь дубли.</p>
+      </div>
+      <div class="voice-box">
+        <div class="voice-name">Puck <span class="voice-tag tag-alt">Выбор №2 · Мужской</span></div>
+        <p class="voice-desc">Живой, подвижный, насмешливый мужской голос «киношного рассказчика». Отлично отыгрывает бытовой абсурд, диалоги Сёмина, Толика и переходы в бас на Рудневе.</p>
+      </div>
+      <div class="voice-box">
+        <div class="voice-name">Aoede <span class="voice-tag tag-alt">Выбор №3 · Женский</span></div>
+        <p class="voice-desc">Более лёгкий, разговорный и тёплый тембр. Хорош для актёрских переключений Сони (особенно сцена «богатой туристки» в Дубле 6), но чуть мягче на строгих репликах Зубовой.</p>
+      </div>
+    </div>
+    <div class="global-prompt-box">
+      <div class="global-prompt-text" id="global-prompt"><strong>Общий промпт стиля для студии:</strong> Озвучь как живой кинематографичный русский аудиофильм в жанре ироничной полицейской комедии. Голос рассказчика — не сухой и не дикторский, а с лёгкой умной иронией, живым ритмом и выразительными паузами. Чётко разводи персонажей по подаче: Соня — быстрая, дерзкая, с улыбкой в голосе; Зубова — ниже, суше, рубленые фразы; Сёмин — уставший и будничный (при звонке из управления резко падает на октаву ниже); Руднев — глубокий, скупой бас; туристы — бодрые и наивные; Толик — суетливый. Соблюдай короткие комедийные паузы на тире и многоточиях.</div>
+      <button class="btn btn-secondary" onclick="copyGlobalPrompt(this)">📋 Копировать общий промпт</button>
+    </div>
+  </section>
+
+  <nav class="quick-nav" id="quick-nav">
+    <a class="nav-pill" id="nav-1" href="#take-1">Take 1</a><a class="nav-pill" id="nav-2" href="#take-2">Take 2</a><a class="nav-pill" id="nav-3" href="#take-3">Take 3</a><a class="nav-pill" id="nav-4" href="#take-4">Take 4</a><a class="nav-pill" id="nav-5" href="#take-5">Take 5</a><a class="nav-pill" id="nav-6" href="#take-6">Take 6</a><a class="nav-pill" id="nav-7" href="#take-7">Take 7</a><a class="nav-pill" id="nav-8" href="#take-8">Take 8</a>
+    <a class="nav-pill" href="#cast-guide">🎭 Персонажи</a>
+    <a class="nav-pill" href="#accents-guide">🗣️ Ударения</a>
+    <a class="nav-pill" href="#capcut-guide">💬 CapCut (6)</a>
+  </nav>
+
+  
+    <section class="take-card" id="take-1">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="1">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 1 / 8 · Сцена 1 (часть 1) — Фойе: заезд туристов</div>
+                    <div class="take-meta">
+                        <span class="pill">2815 / 3 000 симв.</span>
+                        <span class="pill">430 слов (~3.1 мин)</span>
+                        <span class="pill pill-muted">Старт: «КТО СДАЛ ОТДЕЛ ПОЛИЦИИ…»</span>
+                        <span class="pill pill-muted">Финал: «…убрал руку со стойки.»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(1, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(1, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 1):</span>
+            <span class="prompt-text" id="prompt-text-1">Ироничная русская полицейская комедия, живая кинематографичная подача. Начни с расслабленного жаркого темпа, на звуке колёсиков дай чёткий ритм. Сёмин — уставший, сухой, чуть ниже среднего. Виктор и Екатерина — восторженные, бодрые, чуть выше. В финале блока — резкий, громкий, низкий окрик Зубовой из коридора.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-1">КТО СДАЛ ОТДЕЛ ПОЛИЦИИ ПОСУТОЧНО?
+
+Июль в Реченске умел быть наглым. Солнце стояло прямо над двухэтажным зданием отдела полиции, раскаляло серый козырёк и вытягивало из старого асфальта запах пыли и горячего гудрона. Синие двустворчатые двери были приоткрыты в надежде поймать хоть какой-нибудь сквозняк.
+
+Именно в эту тишину, ровно в пять минут третьего, ворвался звук, которому в районном отделе делать было нечего.
+
+Тр-р-р-р. Бам. Тр-р-р-р. Бам.
+
+Маленькие пластиковые колёсики чемодана бодро пересчитали три потёртые ступени крыльца и зашуршали по серой плитке фойе.
+
+Сергей Сёмин, дежурный со стажем, за пятнадцать лет службы научился по одним только шагам отличать участкового от потерпевшего. Он медленно поднял голову от журнала. Над его окошком висели круглые часы, а на стойке стояли настольная лампа и стакан с ручками.
+
+К окошку подошли двое.
+
+Мужчина лет тридцати пяти: гавайская рубашка с пальмами, шорты, фотоаппарат на шее. Рядом с ним женщина в широкополой соломенной шляпе и солнечных очках, с таким лицом, какое бывает у человека, который три часа ехал в душной электричке и всё равно решил получить от отпуска удовольствие.
+
+Мужчина отпустил ручку чемодана, хлопнул ладонью по маленькому металлическому звонку на стойке — дзинь! — и широко улыбнулся.
+
+— Добрый день! Мы на фамилию Громовы. Виктор и Екатерина. Заселение после четырнадцати ноль-ноль, всё по правилам.
+
+Сёмин моргнул. Посмотрел на звонок, на чемодан, на пальмы на рубашке.
+
+— Гражданин, — сказал он голосом человека, который видел многое, но сейчас искренне надеялся на солнечный удар. — Вы адресом не ошиблись?
+
+— Да нет, что вы! — вмешалась Екатерина, поправляя шляпу. Она оглядела облупленную оливковую краску на стенах, три разномастных стула у батареи — синий пластиковый, гнутый деревянный и серый металлический — и тонкую паутинку под потолочной трубой. — Ой, Вить, смотри, прямо как на фото! Такой аутентичный советский лофт! И консьерж круглосуточный, как обещали!
+
+— Я не консьерж, — глухо ответил Сёмин и машинально прикрыл ладонью журнал. — Я дежурный по отделу полиции Реченского района.
+
+— Ой, да бросьте! — отмахнулась Екатерина. — Хозяин сразу предупредил: полное погружение, персонал в образе. Очень свежо, между прочим. В столице за такое тройную цену берут.
+
+Виктор кивнул, достал из поясной сумки два паспорта в ярких обложках и просунул их в окошко.
+
+— Предоплата пять тысяч ушла ещё вчера, чек в телефоне. Нам бы ключи. И покажите, пожалуйста, где у вас тихий двор. В объявлении написано: тишина идеальная.
+
+И в эту секунду из правого коридора, от синей лестницы, грянул голос: низкий, плотный, не терпящий возражений.
+
+— Круглова! Ты где застряла?! Рапорт мне нужен был вчера, а не в следующем квартале!
+
+Эхо прокатилось по фойе и ударило в стекло дежурки. Екатерина вздрогнула. Виктор убрал руку со стойки.</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-pace">
+            <div class="cue-header">
+                <span class="badge badge-pace">ТЕМП</span>
+                <span class="cue-quote">«Июль в Реченске умел быть наглым...»</span>
+            </div>
+            <div class="cue-note">Спокойный, чуть ленивый, кинематографичный заход. Лёгкая улыбка в голосе рассказчика.</div>
+        </div>
+        
+        <div class="cue-item cue-sfx">
+            <div class="cue-header">
+                <span class="badge badge-sfx">SFX / РИТМ</span>
+                <span class="cue-quote">«Тр-р-р-р. Бам. Тр-р-р-р. Бам.»</span>
+            </div>
+            <div class="cue-note">Чётко отбить ритм колёсиков по ступенькам. Пауза 0.4 сек перед и после.</div>
+        </div>
+        
+        <div class="cue-item cue-sfx">
+            <div class="cue-header">
+                <span class="badge badge-sfx">SFX</span>
+                <span class="cue-quote">«— дзинь! —»</span>
+            </div>
+            <div class="cue-note">Короткий звонкий акцент голосом + на монтаже подложить звонок ресепшена.</div>
+        </div>
+        
+        <div class="cue-item cue-high">
+            <div class="cue-header">
+                <span class="badge badge-high">ВЫШЕ / БОДРО</span>
+                <span class="cue-quote">Виктор и Екатерина («Мы на фамилию Громовы...», «Ой, Вить, смотри...»)</span>
+            </div>
+            <div class="cue-note">Лёгкий, восторженный, чуть напевный тон отпускников, полная уверенность в своей правоте.</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">НИЖЕ / СУХО</span>
+                <span class="cue-quote">Сёмин («Гражданин... Вы адресом не ошиблись?», «Я не консьерж...»)</span>
+            </div>
+            <div class="cue-note">Глухой, уставший, невозмутимый голос ниже среднего. Пауза 0.5 сек после «Гражданин».</div>
+        </div>
+        
+        <div class="cue-item cue-shout">
+            <div class="cue-header">
+                <span class="badge badge-shout">КРИК / БАС</span>
+                <span class="cue-quote">Зубова за кадром («Круглова! Ты где застряла?!»)</span>
+            </div>
+            <div class="cue-note">Резкий, плотный, командный низкий голос с эффектом объёма коридора. Сбивает всю лёгкость сцены.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-2">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="2">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 2 / 8 · Сцена 1 (финал) и Сцена 2 (начало) — Выход Зубовой и Сони</div>
+                    <div class="take-meta">
+                        <span class="pill">2889 / 3 000 симв.</span>
+                        <span class="pill">442 слов (~3.2 мин)</span>
+                        <span class="pill pill-muted">Старт: «Из коридора вышла Ирина…»</span>
+                        <span class="pill pill-muted">Финал: «…раз себя так описывали?»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(2, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(2, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 2):</span>
+            <span class="prompt-text" id="prompt-text-2">Контраст темпов: Зубова говорит коротко, сухо и рублено, с тяжёлыми паузами. Виктор — с наивным облегчением. С выходом Сони темп ускоряется: голос живой, дерзкий, с явной иронией и театральной подачей при чтении объявления. В конце блока — замедление и вкрадчивый тон.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-2">Из коридора вышла Ирина Павловна Зубова: невысокая, коренастая, в неизменном сливовом жакете, с потёртой картонной папкой под мышкой. Тёмное каре с седой прядью у виска не шелохнулось, когда она остановилась посреди фойе и в упор посмотрела на чемодан.
+
+— Сёмин, — произнесла она ровно. — Это к нам с вещами, или мы теперь вокзал?
+
+— Говорят, номер сняли, Ирина Павловна, — осторожно доложил дежурный. — Пять тысяч предоплаты. Требуют ключи и тихий двор.
+
+Зубова перевела тяжёлый взгляд на Виктора. Тот попытался улыбнуться, но улыбка вышла кривоватой, как плохо прикрученная ручка.
+
+— Простите, а вы, наверное, хозяйка? — робко спросила Екатерина. — Или старший администратор?
+
+Зубова молчала ровно две секунды. За это время в фойе стало слышно, как за окном гудит муха и тикают часы над головой Сёмина.
+
+— Паспорта уберите, — сухо сказала она. — И задержитесь.
+
+Виктор выдохнул, и лицо его расплылось в искреннем облегчении.
+
+— Ну слава богу! Кать, слышишь? Поздний выезд у предыдущих гостей. Ничего страшного, мы подождём, мы люди не гордые!
+
+За стеклом Сёмин медленно поднял правую бровь. Так высоко, что она едва не коснулась чёлки.
+
+Сверху послышался лёгкий, уверенный стук каблуков. По синей лестнице спускалась Соня Круглова: высокая, в белой рубашке с закатанными рукавами, чёрном жилете и длинной тёмно-серой юбке с разрезом. В левой руке бумажный стаканчик с кофе, на запястье тонкие золотые часы, каштановые волосы собраны в низкий хвост.
+
+Она остановилась на предпоследней ступеньке и окинула взглядом гавайскую рубашку, соломенную шляпу, чемодан и каменное лицо начальницы. Уголок её губ тут же пополз вверх.
+
+— Ирина Павловна, — протянула она с тем живым, чуть дерзким прищуром, от которого у половины отдела случалась лёгкая аритмия. — Я слышала, что бюджет урезали, но чтобы мы перешли на самоокупаемость через гостиничный бизнес... Это сильный ход.
+
+— Круглова, — отрезала Зубова, не оборачиваясь. — Язык придержи, глаза открой. Граждане утверждают, что сняли наш отдел посуточно.
+
+— Да ладно! — Соня сбежала с лестницы. — Можно взглянуть на объявление?
+
+Виктор с готовностью протянул смартфон.
+
+— Вот, пожалуйста. Всё официально, на крупном сайте. Мы на фестиваль ремесленников приехали, гостиницы забиты, а тут такая удача — самый центр!
+
+Соня поставила стаканчик на край стойки и стала листать экран. Зубова шагнула ближе, чтобы забрать телефон и самой задать первый вопрос, но Соня уже читала вслух, с выражением, почти как со сцены:
+
+— «Сдаётся уютный ретро-лофт в историческом здании. Тихий центр, окна во двор, винтажные жалюзи, круглосуточная охрана на входе». — Она хмыкнула и перелистнула фотографию. — «Хозяйка строгая, но справедливая...»
+
+Улыбка вдруг замерла. Палец остановился на экране. Соня двумя пальцами приблизила картинку и медленно подняла глаза на Зубову.
+
+— Ирина Павловна, — вкрадчиво сказала она. — А вы когда в последний раз себя так описывали?</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">НИЖЕ / СУХО</span>
+                <span class="cue-quote">Зубова («Сёмин. Это к нам с вещами, или мы теперь вокзал?»)</span>
+            </div>
+            <div class="cue-note">Ровный, тяжёлый, ледяной тон без повышения интонации. Никакой истерики — только сталь.</div>
+        </div>
+        
+        <div class="cue-item cue-pause">
+            <div class="cue-header">
+                <span class="badge badge-pause">ПАУЗА 2.0с</span>
+                <span class="cue-quote">«Зубова молчала ровно две секунды.»</span>
+            </div>
+            <div class="cue-note">Выдержать реальную смысловую паузу перед словами «Паспорта уберите».</div>
+        </div>
+        
+        <div class="cue-item cue-capcut">
+            <div class="cue-header">
+                <span class="badge badge-capcut">CAPCUT ПЛАШКА #1</span>
+                <span class="cue-quote">«— Паспорта уберите... И задержитесь.»</span>
+            </div>
+            <div class="cue-note">Пауза 0.5 сек + облегчённый выдох Виктора → всплывает круг «ПОЗДНИЙ ВЫЕЗД ПОДТВЕРЖДЁН» (тихий звук штампа).</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">ИРОНИЯ / ЖИВО</span>
+                <span class="cue-quote">Соня («Я слышала, что бюджет урезали...»)</span>
+            </div>
+            <div class="cue-note">Быстрый, дерзкий, игровой темп. Слышна улыбка в голосе, лёгкий подкол.</div>
+        </div>
+        
+        <div class="cue-item cue-high">
+            <div class="cue-header">
+                <span class="badge badge-high">ТЕАТРАЛЬНО</span>
+                <span class="cue-quote">Соня читает объявление («Сдаётся уютный ретро-лофт...»)</span>
+            </div>
+            <div class="cue-note">С выражением, как рекламный ролик со сцены, слегка переигрывая слово «винтажные».</div>
+        </div>
+        
+        <div class="cue-item cue-whisper">
+            <div class="cue-header">
+                <span class="badge badge-whisper">ВКРАДЧИВО / ПАУЗА</span>
+                <span class="cue-quote">«— Ирина Павловна... А вы когда в последний раз себя так описывали?»</span>
+            </div>
+            <div class="cue-note">Резкое замедление. Пауза 0.6 сек перед вопросом, хитрый, вкрадчивый, чуть пониженный тон.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-3">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="3">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 3 / 8 · Сцена 2 (финал) и Сцена 3 (начало) — Улика в кружке и кабинет</div>
+                    <div class="take-meta">
+                        <span class="pill">2781 / 3 000 симв.</span>
+                        <span class="pill">435 слов (~3.1 мин)</span>
+                        <span class="pill pill-muted">Старт: «— Что там, Круглова?…»</span>
+                        <span class="pill pill-muted">Финал: «…Зубову. Потом на кружку.»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(3, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(3, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 3):</span>
+            <span class="prompt-text" id="prompt-text-3">Напряжённо-комедийный дубль. Зубова в шоке говорит тихо («Это... мой кабинет»), затем резко взрывается коротким приказом («В кабинет. Быстро.»). В кабинете — плотный, быстрый обмен репликами между Соней и Зубовой, переход от раздражения к неловкому воспоминанию про вторник.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-3">— Что там, Круглова?
+
+Соня развернула экран.
+
+На фотографии, снятой при ярком дневном свете, был просторный кабинет. Стены снизу выкрашены в серо-зелёный, на старом деревянном столе аккуратные стопки папок, сквозь металлические жалюзи ложатся ровные полосы солнца, а с высокого шкафа свисает плющ. И ровно посередине стола, на пробковой подставке, стояла белая керамическая кружка с крупным красным цветком.
+
+Лицо Зубовой пошло едва заметными пятнами.
+
+— Это... мой кабинет, — произнесла она тихо.
+
+— Причём снят днём, — добавила Соня, не отрывая глаз от экрана. — И кружка ваша на месте. Кстати, отзывы отличные, рейтинг пять и ноль. «Чисто, спокойно, соседи не шумят». Ну ещё бы, кто у нас шуметь осмелится.
+
+— В кабинет, — сказала Зубова голосом, от которого зазвенело стекло в дежурке. — Быстро. Сёмин, граждан усади, воды налей, пусть пишут заявление. И никуда не отпускай.
+
+— Подождите! — всплеснула руками Екатерина. — Какое заявление? Нам вещи занести надо! Мы же оплатили!
+
+— Занесёте, — буркнул Сёмин. — Сначала объясните, кому вы перевели пять тысяч за кабинет начальника отдела полиции. Присаживайтесь, вон три стула, выбирайте любой. Синий не шатается, деревянный скрипит, а на сером лучше не откидываться.
+
+***
+
+Кабинет Зубовой пах старой бумагой, нагретой пылью и грозой, которая вот-вот разразится.
+
+Ирина Павловна бросила папку рядом с той самой кружкой и резко развернулась.
+
+— Ну? Умница с юрфака, рассказывай. Кто решил над отделом поиздеваться?
+
+Соня закрыла дверь, подошла к окну и провела пальцем по пластинам жалюзи. Они мягко звякнули.
+
+— Это не розыгрыш, Ирина Павловна. Хулиганы не берут пять тысяч предоплаты и не ведут вежливую переписку с туристами два дня подряд. Это обычное мошенничество с арендой, просто с очень глупым проколом. Вопрос один: кто посторонний был в этом кабинете за последнюю неделю и мог спокойно достать телефон?
+
+Зубова скрестила руки и прошлась вдоль шкафа с папками.
+
+— Никого лишнего. В понедельник планёрка, все свои. В среду участковые отчёты сдавали. В четверг я полдня на выезде, кабинет закрыт на ключ... — Она осеклась. — Погоди. Во вторник.
+
+— Что было во вторник? — тут же спросила Соня.
+
+— Жалюзи заели, — неохотно сказала Зубова. — Вот эти самые. Правая створка перекосилась, а заодно замок на двери стал подклинивать. Я попросила мастера поправить. Он тут часа полтора возился, пока я была у прокурора.
+
+— Кто мастер? В журнале у Сёмина записан?
+
+— Зачем его записывать. Это Толик.
+
+— Какой Толик?
+
+— Племянник Тамары Васильевны, моей подруги с института. Она в центральной библиотеке заведует. Я этого Толика с пелёнок знаю. Он мне в прошлом году на даче крыльцо чинил. Руки золотые, голова, правда, пустоватая, но парень свой.
+
+Соня посмотрела на ровные, свежепочиненные жалюзи. Потом на Зубову. Потом на кружку.</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-whisper">
+            <div class="cue-header">
+                <span class="badge badge-whisper">ТИХО / ШОК</span>
+                <span class="cue-quote">Зубова («Это... мой кабинет»)</span>
+            </div>
+            <div class="cue-note">Очень тихо, с короткой заминкой после «Это...». Ледяное осознание.</div>
+        </div>
+        
+        <div class="cue-item cue-capcut">
+            <div class="cue-header">
+                <span class="badge badge-capcut">CAPCUT ПЛАШКА #2</span>
+                <span class="cue-quote">«Ну ещё бы, кто у нас шуметь осмелится.»</span>
+            </div>
+            <div class="cue-note">Пауза 0.7 сек → красный штамп «РЕЙТИНГ 5.0» (глухой стук). Уходит на приказе Зубовой.</div>
+        </div>
+        
+        <div class="cue-item cue-shout">
+            <div class="cue-header">
+                <span class="badge badge-shout">КРИК / ПРИКАЗ</span>
+                <span class="cue-quote">Зубова («В кабинет. Быстро.»)</span>
+            </div>
+            <div class="cue-note">Резко, как удар ладонью по столу. Коротко и жёстко.</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">ИРОНИЯ / СУХО</span>
+                <span class="cue-quote">Сёмин про стулья («Синий не шатается, деревянный скрипит...»)</span>
+            </div>
+            <div class="cue-note">Абсолютно серьёзно и буднично, как официант, описывающий меню. Именно в этом соль шутки.</div>
+        </div>
+        
+        <div class="cue-item cue-pace">
+            <div class="cue-header">
+                <span class="badge badge-pace">ДЕЛОВОЙ ТЕМП</span>
+                <span class="cue-quote">Разговор в кабинете («Это не розыгрыш...», «Жалюзи заели...»)</span>
+            </div>
+            <div class="cue-note">Соня — чётко и собранно; Зубова — сначала резко, потом чуть неохотно, защищая «своего» Толика.</div>
+        </div>
+        
+        <div class="cue-item cue-pause">
+            <div class="cue-header">
+                <span class="badge badge-pause">ПАУЗА</span>
+                <span class="cue-quote">«Потом на Зубову. Потом на кружку.»</span>
+            </div>
+            <div class="cue-note">Три коротких рубленых такта с микропаузами — слышен перевод взгляда.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-4">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="4">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 4 / 8 · Сцена 3 (финал) и Сцена 4 (начало) — Выговор и опрос в фойе</div>
+                    <div class="take-meta">
+                        <span class="pill">2778 / 3 000 симв.</span>
+                        <span class="pill">441 слов (~3.1 мин)</span>
+                        <span class="pill pill-muted">Старт: «— Ирина Павловна, —…»</span>
+                        <span class="pill pill-muted">Финал: «…А голос его слышали?»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(4, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(4, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 4):</span>
+            <span class="prompt-text" id="prompt-text-4">Динамичный дубль с резкими перепадами. У Сёмина при звонке из управления голос заметно падает на октаву вниз до торжественного баса. Соня шутит и тут же нарывается на ледяной выговор Зубовой (очень тихо и опасно). После перебивки *** — смена атмосферы на спокойную и чуть уставшую в фойе.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-4">— Ирина Павловна, — аккуратно начала она. — Вы сами меня учили: «своих» не бывает, когда в деле торчат чужие уши. Толик был здесь один. Полтора часа. Днём, когда солнце бьёт с этой стороны. Посмотрите на тени от жалюзи на фотографии, они ложатся точно так же, как сейчас.
+
+— Круглова, не неси чушь, — перебила Зубова и упёрлась ладонью в стол. — Толик дурачок, но не жулик. Зачем ему мой кабинет сдавать? Он в интернете толком не сидит, заказы берёт по сарафанному радио.
+
+Тут за стеной, в дежурной части, затрезвонил городской телефон: резко, дребезжаще, с металлическим призвуком старого аппарата. Следом сквозь закрытую дверь донёсся голос Сёмина, севший на целую октаву, почти до торжественного баса:
+
+— Дежурный Сёмин, слушаю... Так точно, товарищ полковник... Происшествий нет, работаем в штатном режиме...
+
+Зубова выпрямила спину и покосилась на дверь.
+
+— Слышала? Из управления уже дышат в спину. Если дойдёт, что у нас кабинет начальницы за пять тысяч сдают, меня не погладят. Это кто-то из местных. Может, тот риэлтор с рынка, которого мы в мае гоняли за липовые договоры. Решил отомстить перед проверкой.
+
+— Ага, влез по плющу на второй этаж, поправил вам кружку и... — Соня не удержалась, улыбка выскочила вперёд осторожности, — ...заодно починил жалюзи, чтобы фото красивее вышло? Очень заботливый мститель, Ирина Павловна!
+
+Зубова замерла. Взгляд стал таким холодным, что в душном кабинете будто включили кондиционер.
+
+— Круглова.
+
+— Да?
+
+— Тебе в университете не объяснили, что острить над начальством, пока на руках нет ни одного факта, — плохая привычка?
+
+Улыбка сползла с лица Сони. Она выпрямилась.
+
+— Простите. Погорячилась.
+
+— Вот именно. — Зубова постучала ручкой по столу. — Пока у тебя нет фактов, людей, за которых я ручаюсь, не трогай. Иди вниз, опроси туристов нормально. Выясни, с какого номера им писали и куда ушли деньги. Протокол мне на стол. А фантазии оставь для подружек.
+
+Соня секунду смотрела на начальницу. Спорить сейчас было бесполезно: Зубова встала в глухую оборону, защищая подругу и её «золотого» племянника. Словами не пробить. Нужны факты, от которых не отмахнёшься.
+
+— Поняла, — коротко сказала она и вышла, аккуратно прикрыв за собой дверь.
+
+***
+
+В фойе стало почти по-домашнему. Екатерина сидела на синем пластиковом стуле и обмахивалась брошюрой «Реченск для туриста», Виктор устроился на сером металлическом, бережно обнимая коленями чемодан. Сёмин за стеклом делал вид, что изучает журнал, а сам косился на гостей.
+
+— Ну что, — Соня подошла к ним с блокнотом, — давайте без паники. Деньги мы постараемся вернуть, но мне нужна каждая мелочь. С «хозяином» вы по телефону разговаривали?
+
+— В том-то и дело, что нет, — вздохнул Виктор. — Только в мессенджере. Говорил, что на работе, трубку брать неудобно.
+
+— А голос его слышали?</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-capcut">
+            <div class="cue-header">
+                <span class="badge badge-capcut">CAPCUT ПЛАШКА #3</span>
+                <span class="cue-quote">Зубова («Толик дурачок, но не жулик.»)</span>
+            </div>
+            <div class="cue-note">Тишина 0.5 сек → облачко мысли над Соней «УДОБНОЕ СОВПАДЕНИЕ» (без звука).</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">SFX + БАС (-1 ОКТАВА)</span>
+                <span class="cue-quote">Телефон + Сёмин («Дежурный Сёмин, слушаю... Так точно, товарищ полковник...»)</span>
+            </div>
+            <div class="cue-note">На монтаже: резкий дребезг старого телефона. Голос Сёмина опустить максимально низко, торжественно и по-военному.</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">ИРОНИЯ / ЗАДОР</span>
+                <span class="cue-quote">Соня («Ага, влез по плющу на второй этаж... Очень заботливый мститель»)</span>
+            </div>
+            <div class="cue-note">Живо, весело, чуть быстрее — слышно, что она увлеклась собственной шуткой.</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">ЛЕДЯНОЙ ТОН / ПАУЗА</span>
+                <span class="cue-quote">Зубова («Круглова. Тебе в университете не объяснили...»)</span>
+            </div>
+            <div class="cue-note">НЕ кричать! Говорить тихо, медленно и предельно холодно — так страшнее и смешнее по контрасту.</div>
+        </div>
+        
+        <div class="cue-item cue-pace">
+            <div class="cue-header">
+                <span class="badge badge-pace">СДЕРЖАННО</span>
+                <span class="cue-quote">Соня («Простите. Погорячилась.»)</span>
+            </div>
+            <div class="cue-note">Сразу без улыбки, коротко и собранно.</div>
+        </div>
+        
+        <div class="cue-item cue-pause">
+            <div class="cue-header">
+                <span class="badge badge-pause">СМЕНА СЦЕНЫ</span>
+                <span class="cue-quote">Переход через *** в фойе</span>
+            </div>
+            <div class="cue-note">Пауза 1.2 сек. Расслабленный, бытовой тон опроса Виктора и Екатерины.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-5">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="5">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 5 / 8 · Сцена 4 (финал) и переход к Сцене 5 — Голосовое и выход Руднева</div>
+                    <div class="take-meta">
+                        <span class="pill">2847 / 3 000 симв.</span>
+                        <span class="pill">444 слов (~3.2 мин)</span>
+                        <span class="pill pill-muted">Старт: «— Ой, да! —…»</span>
+                        <span class="pill pill-muted">Финал: «…шумели летние дворы Реченска.»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(5, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(5, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 5):</span>
+            <span class="prompt-text" id="prompt-text-5">Ключевой детективный блок. Голосовое Толика читать бодро и суетливо (будто через динамик телефона), затем резко сбиться на шёпот. Руднев говорит максимально низко, скупо, без лишних эмоций — каждое слово как камень. В конце дубля — переход на улицу, свежий летний воздух.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-5">— Ой, да! — встрепенулась Екатерина. — Он во вторник голосовое прислал. Объяснял, как у них заселение. Вить, включи девушке!
+
+Виктор нашёл чат и нажал на воспроизведение, выкрутив громкость на максимум.
+
+Из динамика полился бодрый, слегка торопливый мужской голос:
+
+— «Значит, смотрите, ребята, заселение после двух, адрес в объявлении точный, по навигатору доедете без проблем. Заходите в синие двери, там на входе наш человек сидит, скажете фамилию, он всё...»
+
+Вдруг на заднем плане раздался резкий, ни с чем не сравнимый дребезжащий звон старого телефона. А следом протяжный, тонкий скрип плохо смазанной двери.
+
+Голос на секунду замялся и перешёл почти на шёпот:
+
+— «...короче, всё будет в лучшем виде, не переживайте, жду перевод!»
+
+Запись оборвалась.
+
+Соня замерла, не донеся ручку до блокнота. Подняла голову и посмотрела на окошко дежурки.
+
+— Сергей, — негромко сказала она. — Позвони-ка с мобильного на городской. Себе на стол.
+
+Сёмин удивлённо моргнул, но набрал номер. Через две секунды на его столе взвыл старый бежевый аппарат. Тот самый резкий, дребезжащий звонок.
+
+Точь-в-точь как в записи.
+
+— Ой! — ахнула Екатерина. — Тот самый звук!
+
+— Он записывал вам голосовое отсюда, — пробормотала Соня, и глаза её загорелись. — Из здания отдела.
+
+— Погоди, — Сёмин сбросил вызов и почесал переносицу. — Когда оно отправлено?
+
+Соня заглянула в телефон Виктора.
+
+— Вторник. Четырнадцать ноль семь.
+
+— Во вторник в два я тут сидел, — задумался Сёмин. — Но посторонних у меня в журнале нет...
+
+— Вторник, два часа дня, — раздался глухой, спокойный голос от правого коридора.
+
+Все четверо повернули головы.
+
+В проёме стоял капитан Павел Руднев: огромный, с широкими квадратными плечами, в тёмно-серой рубашке с коротким рукавом. Он появился так тихо, будто весил не сто двадцать килограммов, а был сделан из воздуха. Короткая седая «площадка» блестела под тусклой лампой, внимательные серо-зелёные глаза смотрели на телефон в руках Виктора.
+
+— Звонок наш, — ровно сказал Руднев. — Дверь тоже наша, из кабинета Ирины Павловны, верхняя петля пищит. Я в коридоре бумаги разбирал. Толик в пять минут третьего вышел, постоял у лестницы, что-то наговорил в телефон и ушёл.
+
+Короткая пауза.
+
+— Точно Толик, Паш? — переспросил Сёмин.
+
+— Точно. Он ещё перед уходом спросил у меня, как тут наш вай-фай называется. Сказал, мобильный в здании не ловит, жене фотку отправить надо.
+
+Лицо Сёмина вытянулось. Соня расплылась в улыбке и захлопнула блокнот.
+
+— Вай-фай, значит, — протянула она. — Фотку жене... Спасибо, Павел. Ты золото.
+
+Руднев только едва заметно кивнул, развернулся и так же бесшумно исчез в коридоре.
+
+***
+
+Через десять минут Соня и Зубова стояли на бетонных ступеньках у служебного входа. За спиной осталась старая синяя дверь с облупившейся краской, впереди тянулся узкий проезд к зелёным воротам, за которыми шумели летние дворы Реченска.</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-high">
+            <div class="cue-header">
+                <span class="badge badge-high">БЫСТРО / ТЕЛЕФОН</span>
+                <span class="cue-quote">Голосовое Толика («Значит, смотрите, ребята, заселение после двух...»)</span>
+            </div>
+            <div class="cue-note">Бодрый, тараторливый, чуть «торговый» голос. На монтаже наложить лёгкий телефонный фильтр.</div>
+        </div>
+        
+        <div class="cue-item cue-sfx">
+            <div class="cue-header">
+                <span class="badge badge-sfx">SFX</span>
+                <span class="cue-quote">Дребезжащий звон старого телефона и скрип двери в записи</span>
+            </div>
+            <div class="cue-note">Чёткий звуковой акцент на монтаже, затем повтор того же звонка вживую на столе Сёмина.</div>
+        </div>
+        
+        <div class="cue-item cue-whisper">
+            <div class="cue-header">
+                <span class="badge badge-whisper">ШЁПОТ</span>
+                <span class="cue-quote">Толик в записи («...короче, всё будет в лучшем виде, жду перевод!»)</span>
+            </div>
+            <div class="cue-note">Резкий переход на торопливый, опасливый полушёпот.</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">ОЧЕНЬ НИЗКО / СКУПО</span>
+                <span class="cue-quote">Руднев («Вторник, два часа дня.», «Звонок наш. Дверь тоже наша...»)</span>
+            </div>
+            <div class="cue-note">Глубокий, ровный, абсолютно спокойный бас. Минимальная интонационная амплитуда.</div>
+        </div>
+        
+        <div class="cue-item cue-capcut">
+            <div class="cue-header">
+                <span class="badge badge-capcut">CAPCUT ПЛАШКА #4</span>
+                <span class="cue-quote">Руднев («Он ещё перед уходом спросил у меня, как тут наш вай-фай называется.»)</span>
+            </div>
+            <div class="cue-note">Пауза 0.6 сек → надпись со стрелкой «СВИДЕТЕЛЬ НА 120 КИЛО» + мягкий низкий «бум».</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">ПОБЕДНАЯ ИРОНИЯ</span>
+                <span class="cue-quote">Соня («Вай-фай, значит... Фотку жене... Спасибо, Павел.»)</span>
+            </div>
+            <div class="cue-note">Тёплая, торжествующая улыбка в голосе. Затем пауза 1.2 сек на переходе *** к служебному входу.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-6">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="6">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 6 / 8 · Сцена 5 — Служебный вход: ловушка по телефону</div>
+                    <div class="take-meta">
+                        <span class="pill">2826 / 3 000 симв.</span>
+                        <span class="pill">464 слов (~3.3 мин)</span>
+                        <span class="pill pill-muted">Старт: «Зубова накинула поверх блузки…»</span>
+                        <span class="pill pill-muted">Финал: «…Надёжнее не бывает! Ждите!»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(6, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(6, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 6):</span>
+            <span class="prompt-text" id="prompt-text-6">Самый актёрский дубль для Сони. В начале — деловой, чуть ироничный разговор с Зубовой. Во время звонка Соня мгновенно переключается в «столичную богатую клиентку»: мягкий, чуть капризный, сладкий голос с растяжкой гласных. Толик в трубке — жадный и суетливый.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-6">Зубова накинула поверх блузки тёмно-синюю ветровку, засунула руки в карманы и смотрела на Соню так, будто злость на племянника подруги боролась в ней с уважением к молодой оперативнице.
+
+— Ладно, Круглова, — сухо признала она. — На этот раз твоя взяла. Голосовое я послушала. Голос его, звонок наш. Но ехать к нему домой — пустая трата времени. Постучим, он симку в унитаз смоет, приложение удалит и скажет, что телефон вчера в автобусе украли. Доказывай потом, что он не верблюд.
+
+— А мы к нему не поедем, — спокойно ответила Соня, опираясь бедром на перила. — Он сам к нам прибежит. С тем самым телефоном в руках.
+
+— Это каким чудом?
+
+Соня достала из кармана юбки собственный смартфон: тонкий, дорогой, последней модели. Зубова иногда косилась на него, но из принципа ни разу не спросила, откуда у вчерашней выпускницы такие игрушки.
+
+— В объявлении он сдаёт ещё две квартиры в центре. У нас фестиваль, спрос бешеный. Значит, сейчас сидит и ждёт новых клиентов. На перевод по карте может не повестись, испугается. А на живые наличные здесь и сейчас клюнет мигом.
+
+— И кто ему звонить будет? — прищурилась Зубова. — Мой голос он за три версты узнает.
+
+— Я позвоню. Только не мешайте. Сейчас будет театр одного актёра.
+
+Она набрала номер из объявления, включила громкую связь и приложила палец к губам. На четвёртом гудке трубку сняли.
+
+— Алло? — Голос был настороженный, но уже знакомый: тот самый, из записи.
+
+Соня преобразилась. Плечи расслабились, подбородок приподнялся, а голос стал мягким, чуть капризным и совершенно столичным, каким говорят люди, привыкшие решать проблемы шелестом пятитысячных.
+
+— Здравствуйте, Анатолий! Ой, я надеюсь, не отвлекаю? Я по поводу вашего чудесного ретро-лофта в центре. Только что приехала в город на неделю, в отелях какой-то ужас, а у вас на фото такие винтажные жалюзи, я просто влюбилась!
+
+Зубова рядом едва не поперхнулась воздухом, но сдержалась.
+
+— Ну... э-э... да, квартира свободна, — засуетился в трубке Толик, явно почуяв крупную рыбу. — Правда, залог нужен, на карту перевести...
+
+— Ой, ну какие карты, Анатолий, умоляю! — рассмеялась Соня. — У меня лимит на переводы исчерпан, я только с поезда. Давайте я прямо сейчас отдам вам наличными за всю неделю вперёд? Двадцать пять тысяч, без торга, лишь бы точно никому больше не отдали. Я тут рядом, в сквере у фонтана, кофе пью. Подъедете на пять минут?
+
+В трубке на секунду повисла жадная тишина. Было слышно, как в голове у Толика складываются цифры.
+
+— Двадцать пять наличными? — переспросил он уже совсем бодро. — Да без вопросов! Я в двух кварталах, через десять минут буду у фонтана! Я в синей кепке и серой футболке.
+
+— Замечательно! — пропела Соня самым сладким голосом, на какой была способна. — Мне, знаете, главное, чтобы хозяин был надёжный. Как полиция.
+
+— Обижаете! — хохотнул Толик. — Надёжнее не бывает! Ждите!</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">СУХОЕ ПРИЗНАНИЕ</span>
+                <span class="cue-quote">Зубова («Ладно, Круглова. На этот раз твоя взяла.»)</span>
+            </div>
+            <div class="cue-note">Без восторга, ворчливо, но уже с ноткой уважения.</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">УВЕРЕННО</span>
+                <span class="cue-quote">Соня («А мы к нему не поедем. Он сам к нам прибежит.»)</span>
+            </div>
+            <div class="cue-note">Спокойно, с азартом игрока, у которого на руках козырь.</div>
+        </div>
+        
+        <div class="cue-item cue-high">
+            <div class="cue-header">
+                <span class="badge badge-high">АКТЁРСКИЙ ПЕРЕКЛЮК</span>
+                <span class="cue-quote">Соня в трубку («Здравствуйте, Анатолий! Ой, я надеюсь, не отвлекаю?»)</span>
+            </div>
+            <div class="cue-note">Резкая смена голоса! Выше, мягче, капризно-светский тон, лёгкая растяжка слов («чудесного», «винтажные», «умоляю»).</div>
+        </div>
+        
+        <div class="cue-item cue-pace">
+            <div class="cue-header">
+                <span class="badge badge-pace">СУЕТЛИВО / ЖАДНО</span>
+                <span class="cue-quote">Толик («Ну... э-э... да, квартира свободна... Двадцать пять наличными?»)</span>
+            </div>
+            <div class="cue-note">Сначала заминка, потом голос загорается жадностью и ускоряется.</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">СЛАДКАЯ ИРОНИЯ</span>
+                <span class="cue-quote">Соня («Мне, знаете, главное, чтобы хозяин был надёжный. Как полиция.»)</span>
+            </div>
+            <div class="cue-note">Максимально невинно и сладко, с микропаузой 0.3 сек перед «Как полиция».</div>
+        </div>
+        
+        <div class="cue-item cue-capcut">
+            <div class="cue-header">
+                <span class="badge badge-capcut">CAPCUT ПЛАШКА #5</span>
+                <span class="cue-quote">Надпись после хохотка Толика и отбоя</span>
+            </div>
+            <div class="cue-note">Облачко-эхо «СЕРВИС 10/10» + тихий звон гостиничного колокольчика (перекличка со Сценой 1).</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-7">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="7">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 7 / 8 · Сцена 5 (финал) и Сцена 6 (начало) — Задержание в сквере и допрос</div>
+                    <div class="take-meta">
+                        <span class="pill">2624 / 3 000 симв.</span>
+                        <span class="pill">433 слов (~3.1 мин)</span>
+                        <span class="pill pill-muted">Старт: «Звонок оборвался. Соня сунула…»</span>
+                        <span class="pill pill-muted">Финал: «…знать, у неё сердце!»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(7, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(7, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 7):</span>
+            <span class="prompt-text" id="prompt-text-7">Быстрый, лёгкий монтаж: тёплая перепалка Зубовой и Сони, ласково-опасное приветствие в сквере («Здравствуй, Толик»), затем жалкое, суетливое нытьё Толика в фойе. Хорошо отыграть контраст между его оправданиями и каменным спокойствием Зубовой.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-7">Звонок оборвался. Соня сунула телефон в карман и посмотрела на начальницу.
+
+Зубова закатила глаза к небу, но суровое лицо удержать не смогла: уголок рта дёрнулся в короткой сухой улыбке.
+
+— «Надёжный, как полиция»... — проворчала она. — Ну и артистка ты, Круглова. Пошли. Пешком дойдём, тут три минуты. Ты подходишь к фонтану первой, а я зайду со стороны аптеки.
+
+— А если он побежит? — уточнила Соня, поправляя жилет.
+
+— Если побежит — догонишь. У тебя ноги длинные, а у меня давление. Пошли!
+
+***
+
+Сквер у фонтана оказался идеальной ловушкой. Толик в синей кепке примчался даже раньше: через восемь минут. Он бодро шёл к скамейке, где сидела Соня с кожаной сумкой на коленях, уже мысленно тратил двадцать пять тысяч и заметил Зубову ровно в тот момент, когда она вышла из-за куста сирени прямо ему наперерез.
+
+Бежать он даже не попытался. Просто замер, вытаращив глаза, будто увидел привидение в тёмно-синей ветровке.
+
+— Здравствуй, Толик, — ласково сказала Зубова. — Ключи от моего кабинета прихватил?
+
+Через пятнадцать минут вся компания снова была в фойе отдела.
+
+Толик сидел на скрипучем деревянном стуле у батареи и мял в руках синюю кепку. Телефон он отдал сам и пароль назвал сам, ещё в сквере, как люди выкладывают на стол всё, лишь бы побыстрее закончилось. У входных дверей стоял капитан Руднев и молча придерживал тяжёлую створку. Одного его присутствия хватало, чтобы у задержанного даже мысли не возникло куда-нибудь дёрнуться.
+
+Виктор и Екатерина наблюдали со стороны стойки с таким восторгом, будто попали на бесплатный спектакль.
+
+— Тёть Ир, ну вы поймите! — жалобно канючил Толик, ёрзая на стуле. — Я ж не со зла! Я клянусь, ваш отдел сдавать не собирался!
+
+— Рассказывай, — сухо велела Зубова, стоя перед ним с папкой. — Только без сказок про больную бабушку.
+
+— Да я просто подработать решил! — выдохнул Толик, окончательно сдуваясь. — Фестиваль, приезжих тьма. Сделал пару левых объявлений, фотки чужих квартир из интернета скачал, предоплату по мелочи собирал... А во вторник, когда у вас жалюзи чинил, я на телефон окно сфоткал. Ну, чтобы тёте Тамаре показать, что я делом занят, а не шатаюсь. Потом вышел в коридор, подключился к вашему вай-фаю, стал новое объявление заливать и в спешке не ту фотку из галереи прицепил!
+
+Соня тихо фыркнула.
+
+— А адрес отдела как в объявлении оказался? — спросила она.
+
+— Да чёрт его знает! — махнул рукой Толик. — Приложение, видать, само точку по геолокации подтянуло, а я и не глянул! Сижу, думаю: чего народ так активно клюёт, хвалит всё? А тут вы! Тёть Ир, ну давайте я ребятам пятёрку прямо сейчас верну, а? По-родственному! Маме ж нельзя знать, у неё сердце!</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">СУХАЯ УЛЫБКА</span>
+                <span class="cue-quote">Зубова («Ну и артистка ты, Круглова... У тебя ноги длинные, а у меня давление.»)</span>
+            </div>
+            <div class="cue-note">Ворчливо, но по-доброму — впервые слышна командная химия.</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">ЛАСКОВО-ОПАСНО</span>
+                <span class="cue-quote">Зубова в сквере («Здравствуй, Толик. Ключи от моего кабинета прихватил?»)</span>
+            </div>
+            <div class="cue-note">Очень мягко, почти ласково — от этого звучит вдвойне убийственно.</div>
+        </div>
+        
+        <div class="cue-item cue-high">
+            <div class="cue-header">
+                <span class="badge badge-high">ЖАЛОБНО / БЫСТРО</span>
+                <span class="cue-quote">Толик («Тёть Ир, ну вы поймите! Я ж не со зла!»)</span>
+            </div>
+            <div class="cue-note">Тонкий, оправдывающийся, суетливый голос, сбивающийся на тараторку.</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">ИРОНИЯ</span>
+                <span class="cue-quote">Соня («А адрес отдела как в объявлении оказался?»)</span>
+            </div>
+            <div class="cue-note">Спокойно, чуть сдерживая смех (после тихого фырканья).</div>
+        </div>
+        
+        <div class="cue-item cue-high">
+            <div class="cue-header">
+                <span class="badge badge-high">ПАНИКА</span>
+                <span class="cue-quote">Толик («По-родственному! Маме ж нельзя знать, у неё сердце!»)</span>
+            </div>
+            <div class="cue-note">Последняя отчаянная попытка надавить на жалость, голос слегка дрожит.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+    <section class="take-card" id="take-8">
+        <div class="take-header">
+            <div class="take-title-group">
+                <label class="done-check" title="Отметить дубль как озвученный">
+                    <input type="checkbox" class="take-checkbox" data-take="8">
+                    <span class="checkmark"></span>
+                </label>
+                <div>
+                    <div class="take-kicker">TAKE 8 / 8 · Сцена 6 (финал) — Приговор, гостиница и финальный аккорд</div>
+                    <div class="take-meta">
+                        <span class="pill">2887 / 3 000 симв.</span>
+                        <span class="pill">447 слов (~3.2 мин)</span>
+                        <span class="pill pill-muted">Старт: «Зубова смотрела на него…»</span>
+                        <span class="pill pill-muted">Финал: «…снова кому-нибудь не сдали.»</span>
+                    </div>
+                </div>
+            </div>
+            <div class="take-actions">
+                <button class="btn btn-secondary" onclick="copyPrompt(8, this)">📋 Промпт дубля</button>
+                <button class="btn btn-primary" onclick="copyTake(8, this)">✂️ Копировать чистый текст</button>
+            </div>
+        </div>
+
+        <div class="take-prompt-bar">
+            <span class="prompt-label">Режиссёрская установка для Suitcase Studio (Take 8):</span>
+            <span class="prompt-text" id="prompt-text-8">Собранная, удовлетворяющая развязка. Зубова — жёсткая и принципиальная, но в фразе про «номер люкс» даёт сухой чёрный юмор. Руднев — короткая басовая реплика. Соня решает вопрос туристов легко и уверенно. Финальный диалог у лестницы — тёплый, неспешный, с идеальной комедийной точкой на последнем предложении.</span>
+        </div>
+
+        <div class="take-grid">
+            <div class="text-pane">
+                <div class="pane-label">ЧИСТЫЙ ТЕКСТ ДЛЯ ОЗВУЧКИ (БЕЗ ПОМЕТОК)</div>
+                <pre class="clean-text" id="clean-text-8">Зубова смотрела на него долго и тяжело. Соня видела, как напряглась её челюсть. Час назад Ирина Павловна, может, и дрогнула бы ради подруги. Но теперь у Сони в руках лежал разблокированный телефон Толика, а в нём ещё четыре переписки с такими же обманутыми туристами и переводы на общую сумму двадцать две тысячи рублей.
+
+— Про «по-родственному», Анатолий, надо было думать, когда ты чужие деньги на карту принимал, — отрезала Зубова. Голос прозвучал жёстко и без единой трещинки. — Статья сто пятьдесят девятая, мошенничество. Потерпевших у нас уже пятеро, включая вот этих граждан. Деньги туристам верни сейчас, переводом, при мне. Остальным вернёшь по протоколу. А Тамаре я позвоню сама. Вечером.
+
+Толик побледнел, опустил голову и неловко затыкал пальцем в экран. Через минуту телефон Виктора коротко звякнул. Виктор посмотрел на экран и повернул его к жене.
+
+— Кать, пять тысяч пришли!
+
+— Сёмин, — бросила Зубова дежурному. — Оформляй. Выдели ему номер люкс. Камера третья. Там как раз тихо, соседи не шумят.
+
+— Так точно, Ирина Павловна! — с явным удовольствием отозвался Сёмин и схватился за журнал.
+
+Руднев отпустил дверь, подошёл к Толику и легко, как пушинку, взял его за локоть, поднимая со стула.
+
+— Пойдём, риэлтор, — буркнул капитан. — Посмотрим, как там твои жалюзи.
+
+Когда за ними закрылась дверь в коридор, Виктор с облегчением перевёл дух.
+
+— Спасибо вам огромное, девушки! Вы просто невероятные! Только теперь мы вообще без крыши над головой... Все гостиницы в городе битком, куда нам с чемоданом?
+
+Екатерина грустно вздохнула и посмотрела на часы. Было почти четыре дня.
+
+Соня на секунду задумалась, потом улыбнулась, отошла на пару шагов к окну и достала телефон. Она набрала короткий номер, поговорила ровно двадцать секунд, негромко и спокойно, назвав чьё-то имя и отчество, после которых в Реченске обычно открывались любые двери.
+
+— Всё, проблема решена, — сказала она, возвращаясь к туристам. — Гостиница «Речная», десять минут пешком отсюда. Вам держат двухместный номер на третьем этаже, окна на набережную. Скажете на ресепшене, что от Кругловой. Скидку тоже сделают.
+
+Екатерина чуть не расплакалась от счастья, Виктор горячо затряс Соне руку, и через минуту за ними закрылись синие двустворчатые двери. Колёсики чемодана весело простучали по ступенькам обратно на улицу.
+
+В фойе снова стало тихо. Пахло нагретой пылью, старой краской и концом длинного жаркого дня.
+
+Зубова сняла ветровку, перекинула её через руку и посмотрела на Соню. Никакого пафоса, никаких благодарственных речей. Только короткий, чуть потеплевший взгляд из-под строгих бровей.
+
+— Ладно, юрфак, — сказала Ирина Павловна, разворачиваясь к синей лестнице. — Протокол на стол положишь через полчаса. И кофе мне принеси.
+
+— С сахаром? — уточнила Соня, пряча улыбку.
+
+— Без. В мою кружку. — Зубова остановилась на первой ступеньке и бросила через плечо: — Пока её снова кому-нибудь не сдали.</pre>
+            </div>
+            <div class="dir-pane">
+                <div class="pane-label">РЕЖИССЁРСКАЯ ПАРТИТУРА (ИНТОНАЦИЯ · ПАУЗЫ · SFX · CAPCUT)</div>
+                <div class="cues-list">
+                    
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">ЖЁСТКО / СТАЛЬ</span>
+                <span class="cue-quote">Зубова («Про «по-родственному», Анатолий, надо было думать... Статья сто пятьдесят девятая...»)</span>
+            </div>
+            <div class="cue-note">Чётко, чеканно, без единой слабины. Пауза 0.4 сек перед «Вечером.»</div>
+        </div>
+        
+        <div class="cue-item cue-sfx">
+            <div class="cue-header">
+                <span class="badge badge-sfx">SFX</span>
+                <span class="cue-quote">«Через минуту телефон Виктора коротко звякнул.»</span>
+            </div>
+            <div class="cue-note">Короткий звук банковского пуш-уведомления на монтаже.</div>
+        </div>
+        
+        <div class="cue-item cue-capcut">
+            <div class="cue-header">
+                <span class="badge badge-capcut">CAPCUT ПЛАШКА #6</span>
+                <span class="cue-quote">Зубова («Выдели ему номер люкс. Камера третья.»)</span>
+            </div>
+            <div class="cue-note">Сухая ирония. Скрип стула + вздох Толика → жирный красный штамп «ВЫСЕЛЕН» (щелчок дверного замка).</div>
+        </div>
+        
+        <div class="cue-item cue-low">
+            <div class="cue-header">
+                <span class="badge badge-low">БАС / ИРОНИЯ</span>
+                <span class="cue-quote">Руднев («Пойдём, риэлтор. Посмотрим, как там твои жалюзи.»)</span>
+            </div>
+            <div class="cue-note">Глухой, невозмутимый бас, едва заметная усмешка.</div>
+        </div>
+        
+        <div class="cue-item cue-pace">
+            <div class="cue-header">
+                <span class="badge badge-pace">ЛЕГКО / СТАТУСНО</span>
+                <span class="cue-quote">Соня после звонка («Всё, проблема решена. Гостиница «Речная»... Скажете, что от Кругловой.»)</span>
+            </div>
+            <div class="cue-note">Спокойно, без хвастовства, будничная уверенность человека со связями.</div>
+        </div>
+        
+        <div class="cue-item cue-irony">
+            <div class="cue-header">
+                <span class="badge badge-irony">ФИНАЛЬНЫЙ АККОРД</span>
+                <span class="cue-quote">«— Без. В мою кружку... — Пока её снова кому-нибудь не сдали.»</span>
+            </div>
+            <div class="cue-note">Теплеющий, чуть усталый тон Зубовой. Пауза 0.6 сек перед последней фразой через плечо — идеальная точка серии.</div>
+        </div>
+        
+                </div>
+            </div>
+        </div>
+    </section>
+    
+
+  <section class="studio-card" id="cast-guide">
+    <h2 class="section-title">🎭 Карта голосов и манеры персонажей</h2>
+    <div class="chars-grid"><div class="char-card">
+        <div class="char-name">Соня Круглова (24)</div>
+        <div class="char-role">Оперативница, юрфак</div>
+        <div class="char-desc">Живой, быстрый, чуть дерзкий темп. Ирония в интонации, лёгкий прищур в голосе. В сцене звонка (Дубль 6) — мгновенно переключается в «столичную» капризную клиентку.</div>
+    </div><div class="char-card">
+        <div class="char-name">Ирина Павловна Зубова (49)</div>
+        <div class="char-role">Начальница отдела</div>
+        <div class="char-desc">Ниже среднего, плотный, сухой голос. Короткие рубленые фразы. Не истерит: в гневе либо бьёт коротким командным окриком, либо переходит на опасный ледяной тихий тон.</div>
+    </div><div class="char-card">
+        <div class="char-name">Сергей Сёмин (44)</div>
+        <div class="char-role">Дежурный</div>
+        <div class="char-desc">Будничный, чуть уставший, невозмутимый. Главная фишка (Дубль 4): при звонке полковника из управления голос садится на целую октаву ниже до торжественного баса.</div>
+    </div><div class="char-card">
+        <div class="char-name">Капитан Павел Руднев (50)</div>
+        <div class="char-role">Оперативник</div>
+        <div class="char-desc">Глубокий, глухой, максимально спокойный бас. Минимум эмоций, короткие фразы, каждое слово весит сто двадцать килограммов.</div>
+    </div><div class="char-card">
+        <div class="char-name">Виктор и Екатерина Громовы</div>
+        <div class="char-role">Туристы</div>
+        <div class="char-desc">Бодрые, чуть выше среднего, наивно-восторженные. Екатерина говорит эмоционально и чуть быстрее, Виктор — добродушно и с облегчением.</div>
+    </div><div class="char-card">
+        <div class="char-name">Толик</div>
+        <div class="char-role">Племянник подруги</div>
+        <div class="char-desc">В голосовом (Дубль 5) и по телефону (Дубль 6) — бодрый, суетливый, жадный. На допросе (Дубль 7) — жалобный, юлящий, тараторливый.</div>
+    </div></div>
+  </section>
+
+  <section class="studio-card" id="accents-guide">
+    <h2 class="section-title">🗣️ Словарь ударений и проверки произношения</h2>
+    <div class="accents-wrap"><div class="accent-chip"><strong>Ре́ченск</strong> — ударение на первый слог</div><div class="accent-chip"><strong>Зу́бова</strong> — ударение на первый слог</div><div class="accent-chip"><strong>Сёмин</strong> — чётко через «ё»</div><div class="accent-chip"><strong>Кругло́ва</strong> — ударение на «о»</div><div class="accent-chip"><strong>Ру́днев</strong> — ударение на «у»</div><div class="accent-chip"><strong>жалюзи́</strong> — строго на последний слог (проверять в TTS!)</div><div class="accent-chip"><strong>ретро-ло́фт</strong> — без заминки, слитно по смыслу</div><div class="accent-chip"><strong>вай-фа́й</strong> — естественно, разговорно</div><div class="accent-chip"><strong>по-ро́дственному</strong> — с жалобной интонацией у Толика</div></div>
+  </section>
+
+  <section class="studio-card" id="capcut-guide">
+    <h2 class="section-title">💬 Сводная таблица всплывающих фраз для CapCut</h2>
+    <div style="overflow-x:auto;">
+      <table class="capcut-table">
+        <thead>
+          <tr><th>#</th><th>Где</th><th>Реплика-ориентир</th><th>Текст плашки</th><th>Форма и место</th><th>Пауза / Звук</th></tr>
+        </thead>
+        <tbody><tr>
+        <td><strong>#1</strong></td>
+        <td>Дубль 2 · Сцена 1</td>
+        <td>«И задержитесь.»</td>
+        <td><span class="capcut-pill">ПОЗДНИЙ ВЫЕЗД ПОДТВЕРЖДЁН</span></td>
+        <td>Круглая метка справа от Виктора</td>
+        <td>Пауза 0.5с + тихий штамп</td>
+    </tr><tr>
+        <td><strong>#2</strong></td>
+        <td>Дубль 3 · Сцена 2</td>
+        <td>«...кто у нас шуметь осмелится.»</td>
+        <td><span class="capcut-pill">РЕЙТИНГ 5.0</span></td>
+        <td>Красный штамп в правом верхнем углу</td>
+        <td>Пауза 0.7с + глухой стук</td>
+    </tr><tr>
+        <td><strong>#3</strong></td>
+        <td>Дубль 4 · Сцена 3</td>
+        <td>«Толик дурачок, но не жулик.»</td>
+        <td><span class="capcut-pill">УДОБНОЕ СОВПАДЕНИЕ</span></td>
+        <td>Облачко мысли слева от Сони</td>
+        <td>Тишина 0.5с (без звука)</td>
+    </tr><tr>
+        <td><strong>#4</strong></td>
+        <td>Дубль 5 · Сцена 4</td>
+        <td>«...как тут наш вай-фай называется.»</td>
+        <td><span class="capcut-pill">СВИДЕТЕЛЬ НА 120 КИЛО</span></td>
+        <td>Свободная надпись со стрелкой у Руднева</td>
+        <td>Пауза 0.6с + низкий «бум»</td>
+    </tr><tr>
+        <td><strong>#5</strong></td>
+        <td>Дубль 6 · Сцена 5</td>
+        <td>«...надёжный. Как полиция.»</td>
+        <td><span class="capcut-pill">СЕРВИС 10/10</span></td>
+        <td>Маленькое облачко-эхо над телефоном</td>
+        <td>Тихий гостиничный колокольчик</td>
+    </tr><tr>
+        <td><strong>#6</strong></td>
+        <td>Дубль 8 · Сцена 6</td>
+        <td>«Выдели ему номер люкс. Камера третья.»</td>
+        <td><span class="capcut-pill">ВЫСЕЛЕН</span></td>
+        <td>Жирный красный штамп с наклоном над Толиком</td>
+        <td>Щелчок дверного замка</td>
+    </tr></tbody>
+      </table>
+    </div>
+    <div class="verify-banner">
+      ✅ Проверка склейки пройдена: объединение Takes 1–8 через двойной перенос строки на 100% воспроизводит утверждённый мастер-текст <strong>Delo_na_dvoih_Seria_1_edited.txt (EP01_v1.1)</strong> — 22 461 символ, без потерь и технических вставок внутри копируемых блоков.
+    </div>
+  </section>
+
+</div>
+
+<script>
+  const STORAGE_KEY = 'rechensk_ep01_v1_1_done';
+  function loadState() {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'); }
+    catch (e) { return {}; }
+  }
+  function saveState(state) {
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+  }
+  function updateProgress() {
+    const state = loadState();
+    const total = 8;
+    let doneCount = 0;
+    document.querySelectorAll('.take-checkbox').forEach(cb => {
+      const id = cb.dataset.take;
+      const isDone = !!state[id];
+      cb.checked = isDone;
+      const card = document.getElementById('take-' + id);
+      const nav = document.getElementById('nav-' + id);
+      if (isDone) {
+        doneCount++;
+        card.classList.add('is-done');
+        nav.classList.add('done');
+      } else {
+        card.classList.remove('is-done');
+        nav.classList.remove('done');
+      }
+    });
+    document.getElementById('progress-label').textContent = doneCount + ' / ' + total + ' дублей';
+    document.getElementById('progress-fill').style.width = ((doneCount / total) * 100) + '%';
+  }
+
+  document.querySelectorAll('.take-checkbox').forEach(cb => {
+    cb.addEventListener('change', () => {
+      const state = loadState();
+      state[cb.dataset.take] = cb.checked;
+      saveState(state);
+      updateProgress();
+    });
+  });
+
+  function flashBtn(btn, label) {
+    const orig = btn.textContent;
+    btn.textContent = label;
+    btn.classList.add('btn-copied');
+    setTimeout(() => {
+      btn.textContent = orig;
+      btn.classList.remove('btn-copied');
+    }, 1600);
+  }
+
+  async function copyText(text, btn, okLabel) {
+    try {
+      await navigator.clipboard.writeText(text);
+      flashBtn(btn, okLabel);
+    } catch (e) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand('copy');
+      document.body.removeChild(ta);
+      flashBtn(btn, okLabel);
+    }
+  }
+
+  function copyTake(idx, btn) {
+    const el = document.getElementById('clean-text-' + idx);
+    copyText(el.textContent, btn, '✅ Текст скопирован!');
+  }
+
+  function copyPrompt(idx, btn) {
+    const el = document.getElementById('prompt-text-' + idx);
+    copyText(el.textContent, btn, '✅ Промпт скопирован!');
+  }
+
+  function copyGlobalPrompt(btn) {
+    const text = "Озвучь как живой кинематографичный русский аудиофильм в жанре ироничной полицейской комедии. Голос рассказчика — не сухой и не дикторский, а с лёгкой умной иронией, живым ритмом и выразительными паузами. Чётко разводи персонажей по подаче: Соня — быстрая, дерзкая, с улыбкой в голосе; Зубова — ниже, суше, рубленые фразы; Сёмин — уставший и будничный (при звонке из управления резко падает на октаву ниже); Руднев — глубокий, скупой бас; туристы — бодрые и наивные; Толик — суетливый. Соблюдай короткие комедийные паузы на тире и многоточиях.";
+    copyText(text, btn, '✅ Скопировано!');
+  }
+
+  updateProgress();
+</script>
+</body>
+</html>

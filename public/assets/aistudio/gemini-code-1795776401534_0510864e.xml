@@ -1,0 +1,228 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Project: Suitcase — Game 2 · Animal Album (Kinderdijk)
+  Character: Sharp
+  Voice: Achird
+  Primary language: EN (RU translations in comments)
+-->
+<speak version="1.0" xmlns="http://www.w3.org/2001/10/synthesis" xml:lang="en-US">
+
+  <!-- [00:00.35 - 00:04.15] Direction: Smugly, with a smile. Do not rush. | RU: У меня была лучшая лодка на параде. Посмотри, как я машу. -->
+  <prosody rate="95%" pitch="+1st">
+    I had the finest boat in the parade. <break time="350ms"/> Look at that wave.
+  </prosody>
+
+  <!-- [00:06.50 - 00:10.50] Direction: Pause between sentences. Say the second one quieter. | RU: Остальные уплыли. А я забыл отвязать лодку. -->
+  <prosody rate="98%" pitch="0st">
+    The others sailed off. <break time="450ms"/> <prosody volume="soft" pitch="-1st">I forgot to untie my boat.</prosody>
+  </prosody>
+
+  <!-- [00:12.35 - 00:15.75] Direction: Completely deadpan / unbothered. Pause after the line. | RU: Утку повысили до капитана. -->
+  <prosody rate="96%" pitch="-1st">
+    They promoted the duck.
+  </prosody>
+  <break time="400ms"/>
+
+  <!-- [00:17.05 - 00:22.55] Direction: Lively, clear. Leave a short pause after the line. | RU: Следующая остановка — Киндердейк. Посмотри на каждую страницу и попробуй ответить на два вопроса по памяти. -->
+  <prosody rate="104%" pitch="+2st">
+    Next stop, Kinderdijk. <break time="300ms"/> Look at each page, then try two questions from memory.
+  </prosody>
+  <break time="250ms"/>
+
+  <!-- [00:24.20 - 00:26.70] Direction: With a smile. Say the last sentence slightly quieter. | RU: Знакомься с животными. Запомни их места. -->
+  <prosody rate="100%" pitch="+1st">
+    Meet the animals. <break time="250ms"/> <prosody volume="soft">Remember their places.</prosody>
+  </prosody>
+
+  <!-- [00:37.20 - 00:37.95] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был вторым? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was second?
+  </prosody>
+
+  <!-- [00:46.20 - 00:46.98] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был последним? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was last?
+  </prosody>
+
+  <!-- [00:55.24 - 00:57.66] Direction: Warmly / kindly. Pause between answers. | RU: Фенек был вторым. Пёс был последним. -->
+  <prosody rate="98%" pitch="+1st">
+    The fox was second. <break time="400ms"/> The dog was last.
+  </prosody>
+
+  <!-- [01:03.20 - 01:05.07] Direction: With a smile. Say the last sentence slightly quieter. | RU: На этот раз следи за углами. -->
+  <prosody rate="100%" pitch="+1st">
+    This time, <prosody volume="soft">watch the corners.</prosody>
+  </prosody>
+
+  <!-- [01:16.20 - 01:17.29] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был вверху справа? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was at the top right?
+  </prosody>
+
+  <!-- [01:25.20 - 01:26.41] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был под черепахой? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was below the turtle?
+  </prosody>
+
+  <!-- [01:34.24 - 01:37.66] Direction: Warmly / kindly. Pause between answers. | RU: Крокодил был вверху справа. Осёл был под черепахой. -->
+  <prosody rate="98%" pitch="+1st">
+    The crocodile was top right. <break time="400ms"/> The donkey was below the turtle.
+  </prosody>
+
+  <!-- [01:39.20 - 01:40.64] Direction: Dryly and with a smile. | RU: Осёл всё знал с самого начала. -->
+  <prosody rate="97%" pitch="0st">
+    The donkey knew all along.
+  </prosody>
+
+  <!-- [01:42.20 - 01:44.42] Direction: With a smile. Say the last sentence slightly quieter. | RU: Некоторые карточки повторяются. Смотри внимательно. -->
+  <prosody rate="100%" pitch="+1st">
+    Some cards repeat. <break time="250ms"/> <prosody volume="soft">Watch closely.</prosody>
+  </prosody>
+
+  <!-- [01:55.20 - 01:56.24] Direction: Ask clearly. Leave a pause for the viewer. | RU: Сколько было пингвинов? -->
+  <prosody rate="102%" pitch="+2st">
+    How many penguins?
+  </prosody>
+
+  <!-- [02:04.20 - 02:05.28] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был вверху посередине? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was in the top middle?
+  </prosody>
+
+  <!-- [02:13.24 - 02:15.79] Direction: Warmly / kindly. Pause between answers. | RU: Три пингвина. Буйвол был вверху посередине. -->
+  <prosody rate="98%" pitch="+1st">
+    Three penguins. <break time="400ms"/> The buffalo was in the top middle.
+  </prosody>
+
+  <!-- [02:21.20 - 02:23.10] Direction: With a smile. Say the last sentence slightly quieter. | RU: Одна из этих карточек пропадёт. -->
+  <prosody rate="100%" pitch="+1st">
+    One of these cards <prosody volume="soft">will go missing.</prosody>
+  </prosody>
+
+  <!-- [02:34.20 - 02:34.99] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто пропал? -->
+  <prosody rate="102%" pitch="+2st">
+    Who is missing?
+  </prosody>
+
+  <!-- [02:43.20 - 02:45.07] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был сразу слева от этой карточки? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was just left of that card?
+  </prosody>
+
+  <!-- [02:52.24 - 02:55.43] Direction: Warmly / kindly. Pause between answers. | RU: Пропал фенек. Сразу слева от него была панда. -->
+  <prosody rate="98%" pitch="+1st">
+    The fox is missing. <break time="400ms"/> The panda was just to its left.
+  </prosody>
+
+  <!-- [02:57.20 - 02:58.74] Direction: Dryly and with a smile. | RU: Фенек хорош в этой игре. -->
+  <prosody rate="97%" pitch="0st">
+    The fox is good at this.
+  </prosody>
+
+  <!-- [03:00.20 - 03:01.93] Direction: With a smile. Say the last sentence slightly quieter. | RU: На одной карточке появится новый персонаж. -->
+  <prosody rate="100%" pitch="+1st">
+    One card <prosody volume="soft">will show a new face.</prosody>
+  </prosody>
+
+  <!-- [03:13.20 - 03:14.64] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был на месте пингвина? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was there before the penguin?
+  </prosody>
+
+  <!-- [03:22.20 - 03:24.00] Direction: Ask clearly. Leave a pause for the viewer. | RU: Кто был прямо над этой клеткой? -->
+  <prosody rate="102%" pitch="+2st">
+    Who was directly above that spot?
+  </prosody>
+
+  <!-- [03:31.24 - 03:34.62] Direction: Warmly / kindly. Pause between answers. | RU: Там был пёс. Прямо над ним был фламинго. -->
+  <prosody rate="98%" pitch="+1st">
+    The dog was there before. <break time="400ms"/> The flamingo was directly above it.
+  </prosody>
+
+  <!-- [03:39.20 - 03:42.42] Direction: With a smile. Say the last sentence slightly quieter. | RU: Две карточки поменяются местами. Следи за всей страницей. -->
+  <prosody rate="100%" pitch="+1st">
+    Two cards will swap. <break time="250ms"/> <prosody volume="soft">Keep your eyes on the whole page.</prosody>
+  </prosody>
+
+  <!-- [03:52.20 - 03:53.61] Direction: Ask clearly. Leave a pause for the viewer. | RU: Какая пара поменялась местами? -->
+  <prosody rate="102%" pitch="+2st">
+    Which pair swapped places?
+  </prosody>
+
+  <!-- [04:01.20 - 04:02.72] Direction: Ask clearly. Leave a pause for the viewer. | RU: Где пингвин был сначала? -->
+  <prosody rate="102%" pitch="+2st">
+    Where was the penguin at first?
+  </prosody>
+
+  <!-- [04:10.24 - 04:14.05] Direction: Warmly / kindly. Pause between answers. | RU: Пингвин и черепаха поменялись местами. Сначала пингвин был внизу слева. -->
+  <prosody rate="98%" pitch="+1st">
+    The penguin and the turtle swapped. <break time="400ms"/> The penguin started at the bottom left.
+  </prosody>
+
+  <!-- [04:19.49 - 04:20.90] Direction: With genuine curiosity. Pause. | RU: Красивая бабочка. -->
+  <prosody rate="98%" pitch="+2st">
+    Lovely butterfly.
+  </prosody>
+  <break time="300ms"/>
+
+  <!-- [04:20.99 - 04:22.05] Direction: Dryly, completely serious. Butterfly takes off at 04:22.21. | RU: Но место всё равно чужое. -->
+  <prosody rate="95%" pitch="-1st">
+    Still the wrong seat.
+  </prosody>
+
+  <!-- [04:26.40 - 04:31.70] Direction: Lively, clear. Leave a short pause after the line. | RU: Отличная работа, штурман. Дорога всё ещё у нас на пути. Давай посмотрим поближе. -->
+  <prosody rate="103%" pitch="+1st">
+    Good work, navigator. <break time="250ms"/> That road is still in our way. <break time="250ms"/> Let's go and take a look.
+  </prosody>
+  <break time="250ms"/>
+
+  <!-- [04:32.65 - 04:36.20] Direction: Friendly, with a smile. | RU: Я возьму лодку. А ты — свои мозги. -->
+  <prosody rate="100%" pitch="+1st">
+    I'll bring the boat. <break time="300ms"/> You bring the brains.
+  </prosody>
+
+</speak>
+```[cite: 2]
+
+---
+
+### Короткая шпаргалка по таймкодам (00:00–04:36)
+
+| Таймкод | Реплика (EN) | Режиссура |
+| :--- | :--- | :--- |
+| `00:00.35–00:04.15` | I had the finest boat in the parade. Look at that wave. | Самодовольно, с улыбкой, не торопясь |
+| `00:06.50–00:10.50` | The others sailed off. I forgot to untie my boat. | Пауза между фразами, вторая тише |
+| `00:12.35–00:15.75` | They promoted the duck. | Невозмутимо, пауза после реплики |
+| `00:17.05–00:22.55` | Next stop, Kinderdijk. Look at each page, then try two questions from memory. | Живо, ясно, короткая пауза после |
+| `00:24.20–00:26.70` | Meet the animals. Remember their places. | С улыбкой, конец чуть тише |
+| `00:37.20–00:37.95` | Who was second? | Ясно, пауза зрителю |
+| `00:46.20–00:46.98` | Who was last? | Ясно, пауза зрителю |
+| `00:55.24–00:57.66` | The fox was second. The dog was last. | Доброжелательно, пауза между ответами |
+| `01:03.20–01:05.07` | This time, watch the corners. | С улыбкой, конец чуть тише |
+| `01:16.20–01:17.29` | Who was at the top right? | Ясно, пауза зрителю |
+| `01:25.20–01:26.41` | Who was below the turtle? | Ясно, пауза зрителю |
+| `01:34.24–01:37.66` | The crocodile was top right. The donkey was below the turtle. | Доброжелательно, пауза между ответами |
+| `01:39.20–01:40.64` | The donkey knew all along. | Сухо и с улыбкой |
+| `01:42.20–01:44.42` | Some cards repeat. Watch closely. | С улыбкой, конец чуть тише |
+| `01:55.20–01:56.24` | How many penguins? | Ясно, пауза зрителю |
+| `02:04.20–02:05.28` | Who was in the top middle? | Ясно, пауза зрителю |
+| `02:13.24–02:15.79` | Three penguins. The buffalo was in the top middle. | Доброжелательно, пауза между ответами |
+| `02:21.20–02:23.10` | One of these cards will go missing. | С улыбкой, конец чуть тише |
+| `02:34.20–02:34.99` | Who is missing? | Ясно, пауза зрителю |
+| `02:43.20–02:45.07` | Who was just left of that card? | Ясно, пауза зрителю |
+| `02:52.24–02:55.43` | The fox is missing. The panda was just to its left. | Доброжелательно, пауза между ответами |
+| `02:57.20–02:58.74` | The fox is good at this. | Сухо и с улыбкой |
+| `03:00.20–03:01.93` | One card will show a new face. | С улыбкой, конец чуть тише |
+| `03:13.20–03:14.64` | Who was there before the penguin? | Ясно, пауза зрителю |
+| `03:22.20–03:24.00` | Who was directly above that spot? | Ясно, пауза зрителю |
+| `03:31.24–03:34.62` | The dog was there before. The flamingo was directly above it. | Доброжелательно, пауза между ответами |
+| `03:39.20–03:42.42` | Two cards will swap. Keep your eyes on the whole page. | С улыбкой, конец чуть тише |
+| `03:52.20–03:53.61` | Which pair swapped places? | Ясно, пауза зрителю |
+| `04:01.20–04:02.72` | Where was the penguin at first? | Ясно, пауза зрителю |
+| `04:10.24–04:14.05` | The penguin and the turtle swapped. The penguin started at the bottom left. | Доброжелательно, пауза между ответами |
+| `04:19.49–04:20.90` | Lovely butterfly. | Искреннее любопытство, пауза |
+| `04:20.99–04:22.05` | Still the wrong seat. | Сухо, серьёзно (бабочка взлетает в `04:22.21`) |
+| `04:26.40–04:31.70` | Good work, navigator. That road is still in our way. Let's go and take a look. | Живо, ясно, короткая пауза после |
+| `04:32.65–04:36.20` | I'll bring the boat. You bring the brains. | Дружески, с улыбкой[cite: 2] |
+
+Обрати внимание на стык в конце: между `04:19.49–04:20.90` (*Lovely butterfly.*) и `04:20.99–04:22.05` (*Still the wrong seat.*) зазор всего `0.09` сек, а в `04:22.21` бабочка уже взлетает — так что эти две реплики лучше генерить отдельными короткими кусочками, чтобы они не налезли друг на друга[cite: 2]. Скидывай следующую часть, если нужно!

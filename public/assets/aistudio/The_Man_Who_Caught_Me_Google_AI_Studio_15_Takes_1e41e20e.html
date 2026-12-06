@@ -1,0 +1,969 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>The Man Who Caught Me | Google AI Studio Voiceover (15 Takes)</title>
+<style>
+  body { margin:0 auto; max-width:880px; padding:34px 22px; font:17px/1.55 system-ui,sans-serif; color:#242c36; background:#f6f3ec; }
+  h1, h2 { font-family:Georgia,serif; line-height:1.18; margin:0; }
+  h1 { margin-bottom:6px; }
+  .subtitle { margin:0 0 18px; color:#505c6a; }
+  article, aside { background:#fff; border:1px solid #d9d0c2; border-radius:12px; padding:18px 23px; margin:18px 0; }
+  aside h2 { margin-bottom:10px; font-size:1.25rem; }
+  aside p, aside li { font-size:15.5px; line-height:1.5; }
+  aside ul { margin:8px 0 12px; padding-left:20px; }
+  .card-head { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; margin-bottom:4px; }
+  .card-head h2 { font-size:1.2rem; }
+  .card-head code { font-family:ui-monospace,SFMono-Regular,Menlo,monospace; font-size:0.95em; background:#f2ede4; padding:2px 6px; border-radius:4px; }
+  .badge { font:600 12px/1 system-ui,sans-serif; letter-spacing:0.06em; padding:5px 9px; border-radius:999px; text-transform:uppercase; }
+  .badge-ellie { background:#253850; color:#fff; }
+  .badge-term { background:#8c4a27; color:#fff; }
+  textarea { box-sizing:border-box; width:100%; height:235px; resize:vertical; padding:12px; font:16px/1.5 Georgia,serif; background:#fcfaf6; color:inherit; border:1px solid #aaa098; border-radius:5px; }
+  button { background:#253850; color:white; border:0; border-radius:6px; padding:9px 14px; font:inherit; cursor:pointer; margin:6px 0; }
+  button:hover { background:#1b2a3d; }
+  summary { cursor:pointer; color:#253850; font-weight:500; }
+  small { color:#505c6a; display:block; margin-bottom:4px; }
+</style>
+</head>
+<body>
+<h1>The Man Who Caught Me</h1>
+<p class="subtitle">Google AI Studio · American English · 15 дублей (<code>01_ELLIE_S01.txt</code> — <code>15_ELLIE_S07.txt</code>)</p>
+
+<aside>
+  <h2>Порядок записи и монтажа (по режиссёрской карте)</h2>
+  <p>Откройте генерацию речи в Google AI Studio и выберите режим одного диктора (<b>Single-speaker</b>). Все 15 карточек ниже точно соответствуют файлам <code>01_ELLIE_S01.txt</code> — <code>15_ELLIE_S07.txt</code> и разбиты на два голоса:</p>
+  <ul>
+    <li><b>ELLIE (12 дублей: 01, 03, 05, 07–15)</b> — основной взрослый/молодой женский голос. Читает повествование и все человеческие реплики (Джо, Ниа, Мерсер, Хейл, Венн), различая персонажей темпом и интонацией. Сохраняйте один и тот же голос и настройки для всех 12 файлов.</li>
+    <li><b>TERMINAL (3 дубля: 02, 04, 06)</b> — отдельный ровный, чёткий голос с лёгким металлическим оттенком автоинформатора. Сохраняйте один тембр для всех трёх реплик терминала.</li>
+  </ul>
+  <p><b>Как вставлять в студию:</b> Кнопка <b>Copy full AI Studio prompt</b> копирует полную инструкцию + текст после <code>TRANSCRIPT</code>. Если в вашем интерфейсе поля разделены, вставьте текст до слова <code>TRANSCRIPT</code> в поле <i>Style instructions</i>, а чистый текст скопируйте кнопкой <b>Copy transcript</b> внутри вкладки <i>Transcript only</i>.</p>
+  <p><b>Памятка для сборки (CapCut / DAW):</b></p>
+  <ul>
+    <li><b>Терминал в Сцене 01:</b> перед <code>02_TERMINAL_S01</code> поставьте короткий звуковой сигнал; между репликами терминала <code>02</code> и <code>04</code> вставьте реплику рассказчицы <code>03_ELLIE_S01</code>; фрагмент <code>06_TERMINAL_S01</code> поставьте сразу после слов Элли в <code>05_ELLIE_S01</code> о том, что терминал заговорил снова.</li>
+    <li><b>Сцена 04 (радиозапись):</b> голоса в записи рейса (<code>10_ELLIE_S04</code> и начало <code>11_ELLIE_S04</code>) можно слегка сузить по частотам при монтаже.</li>
+    <li><b>Сцена 06 (слушание):</b> после фразы <i>«I needed a controller for my tug»</i> в <code>13_ELLIE_S06</code> выдержите 1–2 секунды тишины; финальное слово <i>«Chief»</i> в <code>14_ELLIE_S06</code> Мерсер произносит вполголоса и без улыбки.</li>
+  </ul>
+</aside>
+
+<article>
+  <div class="card-head">
+    <h2>Take 01 · <code>01_ELLIE_S01.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 01 · Торги и претензии у терминала · 988 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt1')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt1" readonly aria-label="Take 01 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (01_ELLIE_S01.txt)
+Tell the story of the three fake sales with lively, mischievous momentum and dry humor. Play the banter with Jo briskly, ending cleanly right before the terminal speaks.
+
+TRANSCRIPT
+At nine o’clock the port auctioned off my impounded tug. By five past, I had sold it to three different people.
+
+I’d have made it four, but Jo stole my toast.
+
+“Eat something,” I said, “and let the businesswoman work.”
+
+“I’m eating your something. What did you do?”
+
+I showed her the three claims I’d filed against the sale. Each came with a transfer slip: me as the seller, a different buyer, all of them claiming the Kite. I hadn’t taken a cent from anyone. I only needed the real winner to walk up to the release desk and hear somebody say, “Hang on a minute.”
+
+Jo put the toast down. “One of your buyers is named Jo Nathan.”
+
+“Jonathan was taken.”
+
+“By who?”
+
+“Another one of my guys.”
+
+She was still wheezing when the claims terminal lit up. Somebody had bolted it to the wall at the exact height for a six-foot man to read over his coffee. I’m five-four. I had to get up on my toes. All week I’d been picturing the man who’d bought my tug, and every day I made him a little taller.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text1')">Copy transcript</button>
+    <textarea id="text1" readonly aria-label="Take 01 transcript">At nine o’clock the port auctioned off my impounded tug. By five past, I had sold it to three different people.
+
+I’d have made it four, but Jo stole my toast.
+
+“Eat something,” I said, “and let the businesswoman work.”
+
+“I’m eating your something. What did you do?”
+
+I showed her the three claims I’d filed against the sale. Each came with a transfer slip: me as the seller, a different buyer, all of them claiming the Kite. I hadn’t taken a cent from anyone. I only needed the real winner to walk up to the release desk and hear somebody say, “Hang on a minute.”
+
+Jo put the toast down. “One of your buyers is named Jo Nathan.”
+
+“Jonathan was taken.”
+
+“By who?”
+
+“Another one of my guys.”
+
+She was still wheezing when the claims terminal lit up. Somebody had bolted it to the wall at the exact height for a six-foot man to read over his coffee. I’m five-four. I had to get up on my toes. All week I’d been picturing the man who’d bought my tug, and every day I made him a little taller.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 02 · <code>02_TERMINAL_S01.txt</code></h2>
+    <span class="badge badge-term">TERMINAL</span>
+  </div>
+  <small>Сцена 01 · Терминал (реплика 1) · 22 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt2')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt2" readonly aria-label="Take 02 full prompt">Synthesize a short public-address claims terminal announcement in natural American English (en-US). Use a clean, neutral, slightly metallic automated announcer voice—steady rhythm, crisp consonants, flat and indifferent delivery with zero emotion or dramatic inflection.
+
+Keep the exact same voice, pitch, speed, and dry close-mic quality across all three TERMINAL takes (02, 04, and 06). Leave chimes and PA reverb for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (02_TERMINAL_S01.txt)
+Deliver this short status line in a flat, crisp, slightly metallic PA announcer voice, like someone reading a menu.
+
+TRANSCRIPT
+Three owners on file.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text2')">Copy transcript</button>
+    <textarea id="text2" readonly aria-label="Take 02 transcript">Three owners on file.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 03 · <code>03_ELLIE_S01.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 01 · Вставка рассказчицы между репликами терминала · 58 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt3')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt3" readonly aria-label="Take 03 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (03_ELLIE_S01.txt)
+Deliver this brief narrative bridge in Ellie’s dry, observant voice at a steady conversational pace, matching Take 01.
+
+TRANSCRIPT
+the speaker said, in the voice of someone reading a menu.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text3')">Copy transcript</button>
+    <textarea id="text3" readonly aria-label="Take 03 transcript">the speaker said, in the voice of someone reading a menu.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 04 · <code>04_TERMINAL_S01.txt</code></h2>
+    <span class="badge badge-term">TERMINAL</span>
+  </div>
+  <small>Сцена 01 · Терминал (реплика 2) · 25 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt4')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt4" readonly aria-label="Take 04 full prompt">Synthesize a short public-address claims terminal announcement in natural American English (en-US). Use a clean, neutral, slightly metallic automated announcer voice—steady rhythm, crisp consonants, flat and indifferent delivery with zero emotion or dramatic inflection.
+
+Keep the exact same voice, pitch, speed, and dry close-mic quality across all three TERMINAL takes (02, 04, and 06). Leave chimes and PA reverb for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (04_TERMINAL_S01.txt)
+Deliver this short status line in the exact same flat, crisp, slightly metallic PA announcer voice as Take 02.
+
+TRANSCRIPT
+One overdue docking fee.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text4')">Copy transcript</button>
+    <textarea id="text4" readonly aria-label="Take 04 transcript">One overdue docking fee.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 05 · <code>05_ELLIE_S01.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 01 · Реакция Элли перед вызовом в арбитраж · 126 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt5')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt5" readonly aria-label="Take 05 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (05_ELLIE_S01.txt)
+Deliver Ellie’s quip “Great. Split it three ways” with a quick grin, then let the amusement drop as the terminal speaks again.
+
+TRANSCRIPT
+“Great. Split it three ways.”
+
+Somebody down the bench snorted. Then the terminal spoke again, and I stopped enjoying myself.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text5')">Copy transcript</button>
+    <textarea id="text5" readonly aria-label="Take 05 transcript">“Great. Split it three ways.”
+
+Somebody down the bench snorted. Then the terminal spoke again, and I stopped enjoying myself.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 06 · <code>06_TERMINAL_S01.txt</code></h2>
+    <span class="badge badge-term">TERMINAL</span>
+  </div>
+  <small>Сцена 01 · Терминал (вызов в Комнату № 2) · 52 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt6')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt6" readonly aria-label="Take 06 full prompt">Synthesize a short public-address claims terminal announcement in natural American English (en-US). Use a clean, neutral, slightly metallic automated announcer voice—steady rhythm, crisp consonants, flat and indifferent delivery with zero emotion or dramatic inflection.
+
+Keep the exact same voice, pitch, speed, and dry close-mic quality across all three TERMINAL takes (02, 04, and 06). Leave chimes and PA reverb for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (06_TERMINAL_S01.txt)
+Deliver this summons in the exact same neutral, crisp, slightly metallic PA voice as Takes 02 and 04—matter-of-fact and unhurried.
+
+TRANSCRIPT
+Ellie Ward. Please report to Arbitration, Room Two.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text6')">Copy transcript</button>
+    <textarea id="text6" readonly aria-label="Take 06 transcript">Ellie Ward. Please report to Arbitration, Room Two.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 07 · <code>07_ELLIE_S01.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 01 · Финал сцены с Джо и краем тоста · 260 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt7')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt7" readonly aria-label="Take 07 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (07_ELLIE_S01.txt)
+Drop the playful energy for a beat when Ellie notes nobody calls her Ellie, then close warmly on Jo’s deadpan “Take provisions, businesswoman.”
+
+TRANSCRIPT
+Nobody at the yard called me Ellie. I was Electro, to Jo and to everyone else with grease on their hands. I waited to see if she’d try the other name on me. She handed back my toast instead. All that was left was the corner.
+
+“Take provisions, businesswoman.”</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text7')">Copy transcript</button>
+    <textarea id="text7" readonly aria-label="Take 07 transcript">Nobody at the yard called me Ellie. I was Electro, to Jo and to everyone else with grease on their hands. I waited to see if she’d try the other name on me. She handed back my toast instead. All that was left was the corner.
+
+“Take provisions, businesswoman.”</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 08 · <code>08_ELLIE_S02.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 02 · Кабинет Роуэна Мерсера · 2,116 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt8')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt8" readonly aria-label="Take 08 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (08_ELLIE_S02.txt)
+Take a slightly slower, more measured pace in Mercer’s office. Keep Mercer calm and authoritative. When Mercer asks “Is that yours?” about the signature, give Ellie a brief, guarded pause before answering “Yes.”
+
+TRANSCRIPT
+Rowan Mercer’s window looked out over the impound docks. I could see the Kite’s nose, and the square of yellow paint where I’d covered a dent from my first paid job, with a can Jo swore was orange.
+
+Mercer laid my three claims side by side on the desk. He’d printed them, which I took as a bad sign.
+
+“Which of these gentlemen shall I call first?”
+
+“Mr. Nathan keeps odd hours.”
+
+“I imagine Mr. Bottomley does too.” He pushed the sheets across to me. “All three came in on one service pass. You paid for that pass in your own name.”
+
+“I was in a hurry.”
+
+“I put your claims on the terminal for one reason: to get you into this office. Four people with real boats have asked me to review this morning’s auction.” He pulled a folder off the stack at his elbow. “Do you know Nia Bell?”
+
+“She runs the Mallow.”
+
+“Until eleven days ago.”
+
+Over his shoulder I could see half the Mallow’s wheelhouse behind a fuel tender, and the green stripe I knew by sight. Nia used to let me eat lunch aboard whenever I had service calls on her end of the ring, where there was nowhere warm to sit.
+
+Mercer turned a page to face me. According to the report, a port inspector had boarded the Mallow at two-twenty in the afternoon on May sixth and found her abandoned at the berth, nobody aboard. On the strength of that, the port had pulled her off her working slip and put her in impound.
+
+The inspector had signed with a loopy E and a W that ran down into the date box.
+
+I knew that W. I used to draw it in wet sealant when I finished a job, and Jo would come along behind me and add a little crown.
+
+“Is that yours?” Mercer asked.
+
+I had a bad idea where it had come from, so I kept my face very still. “Yes.”
+
+“Were you aboard her?”
+
+I read the time again. Two-twenty, May sixth. “I’ve never inspected the Mallow. I’ve never inspected anything. I fix wiring.”
+
+“Then somebody has some explaining to do.” He tapped the page. “I can hold the transfers until tomorrow’s hearing. But I’ll need something I can put on the table when we get there.”
+
+He gave me a copy. I folded it down the middle, and my name disappeared into the crease.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text8')">Copy transcript</button>
+    <textarea id="text8" readonly aria-label="Take 08 transcript">Rowan Mercer’s window looked out over the impound docks. I could see the Kite’s nose, and the square of yellow paint where I’d covered a dent from my first paid job, with a can Jo swore was orange.
+
+Mercer laid my three claims side by side on the desk. He’d printed them, which I took as a bad sign.
+
+“Which of these gentlemen shall I call first?”
+
+“Mr. Nathan keeps odd hours.”
+
+“I imagine Mr. Bottomley does too.” He pushed the sheets across to me. “All three came in on one service pass. You paid for that pass in your own name.”
+
+“I was in a hurry.”
+
+“I put your claims on the terminal for one reason: to get you into this office. Four people with real boats have asked me to review this morning’s auction.” He pulled a folder off the stack at his elbow. “Do you know Nia Bell?”
+
+“She runs the Mallow.”
+
+“Until eleven days ago.”
+
+Over his shoulder I could see half the Mallow’s wheelhouse behind a fuel tender, and the green stripe I knew by sight. Nia used to let me eat lunch aboard whenever I had service calls on her end of the ring, where there was nowhere warm to sit.
+
+Mercer turned a page to face me. According to the report, a port inspector had boarded the Mallow at two-twenty in the afternoon on May sixth and found her abandoned at the berth, nobody aboard. On the strength of that, the port had pulled her off her working slip and put her in impound.
+
+The inspector had signed with a loopy E and a W that ran down into the date box.
+
+I knew that W. I used to draw it in wet sealant when I finished a job, and Jo would come along behind me and add a little crown.
+
+“Is that yours?” Mercer asked.
+
+I had a bad idea where it had come from, so I kept my face very still. “Yes.”
+
+“Were you aboard her?”
+
+I read the time again. Two-twenty, May sixth. “I’ve never inspected the Mallow. I’ve never inspected anything. I fix wiring.”
+
+“Then somebody has some explaining to do.” He tapped the page. “I can hold the transfers until tomorrow’s hearing. But I’ll need something I can put on the table when we get there.”
+
+He gave me a copy. I folded it down the middle, and my name disappeared into the crease.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 09 · <code>09_ELLIE_S03.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 03 · Обед с Джо и архив мастерской · 2,116 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt9')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt9" readonly aria-label="Take 09 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (09_ELLIE_S03.txt)
+Give Jo a light, teasing tone at lunch. After Ellie says “I signed it,” hold a short pause and let the laughter die down completely before she explains the blank forms and the controller.
+
+TRANSCRIPT
+At lunch I pinned a badge to Jo’s coveralls while she was filling two bowls at the soup vat. It said CHIEF OF DOING NOTHING. She appointed the vat her deputy.
+
+By the time I sat down, the whole table was calling me Chief. Jo had been busy. I signed a napkin for a welder and told him it would make him rich. He folded it with great care and slid it under the short leg of the table.
+
+“Nice to see you growing into the job,” Jo said.
+
+The badge was on my jacket. She’d moved it when she reached across me for the hot sauce.
+
+I laughed hard enough to inhale a noodle. Jo pounded my back with more enthusiasm than the medical situation called for. When I could breathe again, I asked her to come with me to the shop archive.
+
+“May sixth,” I told her. “Heater relay on the far side of the ring. The nursery with the giant rabbit on the door.”
+
+“The rabbit was an ear of corn.”
+
+“It had eyes.”
+
+“It was a friendly ear of corn.” She found the paid work order and pulled it up. The nursery supervisor had signed me in a little before two and out a little after three. The old relay had fused shut, and I’d spent forty minutes waiting for the housing to cool while twelve kids brought me cups of imaginary water.
+
+Two-twenty. I’d been flat on my back under a heater with a toddler holding my flashlight.
+
+Jo printed the work order. I laid Mercer’s copy beside it.
+
+“So you tell them somebody copied your signature,” she said.
+
+“I signed it.”
+
+Jo looked from one sheet to the other. I let her.
+
+“Remember when the Kite started dropping thrust every time you put the kettle on?”
+
+“Sure. I told you to give up tea.”
+
+“It was the controller. It was shot, and the parts guy wanted the money up front. Around then a man from Dock Services started coming by at closing, buying signatures from people with trade cards. I signed a stack for him.”
+
+“Signed what?”
+
+“Sheets like that one. The boxes were empty.”
+
+She printed a spare. The paper went in crooked, thought about it, and straightened itself out.
+
+“How many?” she asked.
+
+“Twelve, I think. Enough for the controller.”
+
+Jo handed me both copies. “Give Nia one she can keep.”</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text9')">Copy transcript</button>
+    <textarea id="text9" readonly aria-label="Take 09 transcript">At lunch I pinned a badge to Jo’s coveralls while she was filling two bowls at the soup vat. It said CHIEF OF DOING NOTHING. She appointed the vat her deputy.
+
+By the time I sat down, the whole table was calling me Chief. Jo had been busy. I signed a napkin for a welder and told him it would make him rich. He folded it with great care and slid it under the short leg of the table.
+
+“Nice to see you growing into the job,” Jo said.
+
+The badge was on my jacket. She’d moved it when she reached across me for the hot sauce.
+
+I laughed hard enough to inhale a noodle. Jo pounded my back with more enthusiasm than the medical situation called for. When I could breathe again, I asked her to come with me to the shop archive.
+
+“May sixth,” I told her. “Heater relay on the far side of the ring. The nursery with the giant rabbit on the door.”
+
+“The rabbit was an ear of corn.”
+
+“It had eyes.”
+
+“It was a friendly ear of corn.” She found the paid work order and pulled it up. The nursery supervisor had signed me in a little before two and out a little after three. The old relay had fused shut, and I’d spent forty minutes waiting for the housing to cool while twelve kids brought me cups of imaginary water.
+
+Two-twenty. I’d been flat on my back under a heater with a toddler holding my flashlight.
+
+Jo printed the work order. I laid Mercer’s copy beside it.
+
+“So you tell them somebody copied your signature,” she said.
+
+“I signed it.”
+
+Jo looked from one sheet to the other. I let her.
+
+“Remember when the Kite started dropping thrust every time you put the kettle on?”
+
+“Sure. I told you to give up tea.”
+
+“It was the controller. It was shot, and the parts guy wanted the money up front. Around then a man from Dock Services started coming by at closing, buying signatures from people with trade cards. I signed a stack for him.”
+
+“Signed what?”
+
+“Sheets like that one. The boxes were empty.”
+
+She printed a spare. The paper went in crooked, thought about it, and straightened itself out.
+
+“How many?” she asked.
+
+“Twelve, I think. Enough for the controller.”
+
+Jo handed me both copies. “Give Nia one she can keep.”</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 10 · <code>10_ELLIE_S04.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 04 (часть 1) · Стойка диспетчера и начало радиозаписи · 1,491 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt10')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt10" readonly aria-label="Take 10 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (10_ELLIE_S04.txt)
+Play Nia direct and unsentimental, and Thomas Venn calm and businesslike. Keep the recorded radio lines clean (frequency narrowing will be added in editing), and pronounce the timestamp “two-nineteen” clearly.
+
+TRANSCRIPT
+Nia was at the dispatch counter with a canvas bag between her boots, a lunch tin in one side pocket and a pair of house slippers in the other. I knew those slippers. They lived under the Mallow’s pilot seat. Out here, among people waiting on visitor passes, they made me look away first.
+
+“Mercer sent you.”
+
+“He showed me the report.”
+
+“Did he show you the part where I wasn’t on my own boat?”
+
+“I saw that part.”
+
+“Good. I’d like to meet whoever went looking for me.”
+
+I put the report on the counter and flattened it with both hands. Nia bent over to read the name, and stayed bent over it a second longer than reading takes.
+
+“I did sign it,” I said. “Before anything was written in.”
+
+She straightened. “And you’re telling me now because?”
+
+“He only showed it to me this morning.”
+
+She looked me over. “If he’d shown it to you yesterday, would I be seeing you today?”
+
+I took too long to say yes, and we both heard how long.
+
+Through the glass, the dispatcher, Thomas Venn, pulled off his headset and crooked a finger at Nia. She’d asked for the Mallow’s radio log the day they took her, and he’d finally dug it out of the archive. He set a little speaker on his side of the counter and pressed play.
+
+First came his own voice, clearing the Mallow outbound just before two. Then Nia, calling in from a compressor platform outside the station. A timestamp chimed: two-nineteen.
+
+“Can you tell Berth Six I’ll be late?” her recorded voice said. “They’ve fed me. I’m in no hurry to leave.”</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text10')">Copy transcript</button>
+    <textarea id="text10" readonly aria-label="Take 10 transcript">Nia was at the dispatch counter with a canvas bag between her boots, a lunch tin in one side pocket and a pair of house slippers in the other. I knew those slippers. They lived under the Mallow’s pilot seat. Out here, among people waiting on visitor passes, they made me look away first.
+
+“Mercer sent you.”
+
+“He showed me the report.”
+
+“Did he show you the part where I wasn’t on my own boat?”
+
+“I saw that part.”
+
+“Good. I’d like to meet whoever went looking for me.”
+
+I put the report on the counter and flattened it with both hands. Nia bent over to read the name, and stayed bent over it a second longer than reading takes.
+
+“I did sign it,” I said. “Before anything was written in.”
+
+She straightened. “And you’re telling me now because?”
+
+“He only showed it to me this morning.”
+
+She looked me over. “If he’d shown it to you yesterday, would I be seeing you today?”
+
+I took too long to say yes, and we both heard how long.
+
+Through the glass, the dispatcher, Thomas Venn, pulled off his headset and crooked a finger at Nia. She’d asked for the Mallow’s radio log the day they took her, and he’d finally dug it out of the archive. He set a little speaker on his side of the counter and pressed play.
+
+First came his own voice, clearing the Mallow outbound just before two. Then Nia, calling in from a compressor platform outside the station. A timestamp chimed: two-nineteen.
+
+“Can you tell Berth Six I’ll be late?” her recorded voice said. “They’ve fed me. I’m in no hurry to leave.”</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 11 · <code>11_ELLIE_S04.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 04 (часть 2) · Пирог, время и разговор наверху · 1,495 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt11')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt11" readonly aria-label="Take 11 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (11_ELLIE_S04.txt)
+Articulate “two-nineteen” and “three thirty-seven” clearly. Let Nia’s remark about the pear cake sound wry and grounded, and keep Mercer’s ruling upstairs calm and firm.
+
+TRANSCRIPT
+On the far end of the recording, somebody told her to take a second slice.
+
+“Pear cake,” Nia said beside me. “I remember that one.”
+
+At two-nineteen, the beacon had the Mallow out at the platform. A minute later, the report put her back at the berth, empty.
+
+The Mallow had cleared back in at three thirty-seven. Venn stamped a copy of the log for her and showed her how to send Mercer the audio.
+
+Nia folded the log in thirds. “I do that platform run twice a week. Or I did. My deckhand called yesterday to ask whether he should take a warehouse job. I said of course he should. Took me the rest of the call to ask what they pay.”
+
+I gave her the spare work order. She read it through to the supervisor’s name. A smear of soup from my cuff had dried on one corner.
+
+“You get one for yourself?”
+
+I showed her.
+
+“Then I’ll keep this one.”
+
+We carried the papers upstairs together. Mercer put the Mallow on the docket for eight the next morning. Nia asked if the log alone would get her boat back.
+
+“It puts your boat somewhere else,” he said. “But the port is still relying on a signed inspection. I’d like the person who signed it to tell me how it got into the file.”
+
+Nia didn’t look at me. She let me answer for myself.
+
+“I’ll tell you,” I said. “I just need the afternoon.”
+
+Mercer gave me until the desk closed at six. In the corridor Nia set her bag down and pushed one slipper deeper inside. I thought she might ask me again, now that nobody else was around. She zipped the bag and left.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text11')">Copy transcript</button>
+    <textarea id="text11" readonly aria-label="Take 11 transcript">On the far end of the recording, somebody told her to take a second slice.
+
+“Pear cake,” Nia said beside me. “I remember that one.”
+
+At two-nineteen, the beacon had the Mallow out at the platform. A minute later, the report put her back at the berth, empty.
+
+The Mallow had cleared back in at three thirty-seven. Venn stamped a copy of the log for her and showed her how to send Mercer the audio.
+
+Nia folded the log in thirds. “I do that platform run twice a week. Or I did. My deckhand called yesterday to ask whether he should take a warehouse job. I said of course he should. Took me the rest of the call to ask what they pay.”
+
+I gave her the spare work order. She read it through to the supervisor’s name. A smear of soup from my cuff had dried on one corner.
+
+“You get one for yourself?”
+
+I showed her.
+
+“Then I’ll keep this one.”
+
+We carried the papers upstairs together. Mercer put the Mallow on the docket for eight the next morning. Nia asked if the log alone would get her boat back.
+
+“It puts your boat somewhere else,” he said. “But the port is still relying on a signed inspection. I’d like the person who signed it to tell me how it got into the file.”
+
+Nia didn’t look at me. She let me answer for myself.
+
+“I’ll tell you,” I said. “I just need the afternoon.”
+
+Mercer gave me until the desk closed at six. In the corridor Nia set her bag down and pushed one slipper deeper inside. I thought she might ask me again, now that nobody else was around. She zipped the bag and left.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 12 · <code>12_ELLIE_S05.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 05 · Предложение юриста Лидии Хейл · 2,487 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt12')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt12" readonly aria-label="Take 12 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (12_ELLIE_S05.txt)
+Give Lydia Hale a polite, smooth, even tone—keep her volume completely steady on “They can pull your trade card” without raising her voice. Have Ellie answer after a short, weighing pause, and end quietly on the walk home.
+
+TRANSCRIPT
+Lydia Hale, the port’s lawyer, sent for me at twenty to five. Her office had a glass shelf of little models of the station as it had been built, one ring at a time. The first one had six berths. I could have fit the whole thing in the Kite’s tool locker.
+
+She set a release order in front of me. My hull number was printed across the top. I knew it better than my birthday.
+
+“We can settle the berth charge,” she said. “Your buyer gets his deposit back. You withdraw your claims against the sale and sign to take her as she stands.”
+
+“When?”
+
+“Sign now, and I can have someone meet you at the gate.”
+
+The best towing work went to whoever showed up right after shift change. I could make it to the service slips by then. If I called Jo, she’d come along and insist on testing the kettle before anyone else went aboard.
+
+I found the line where I was supposed to sign.
+
+“What about the Mallow?”
+
+“That’s a separate matter. The inspection report goes in front of Mercer in the morning. If he lifts the hold, the sale stands and she goes to her buyer.”
+
+“Nia sent him the dispatch log.”
+
+“I’ve seen it. The port’s position is that dispatch times can be entered after the fact. We have an inspector’s signed statement placing the Mallow at her berth.”
+
+“You have my signature. I was fixing a heater.”
+
+Hale looked up from the order. She slid it an inch closer.
+
+“You’re free to testify,” she said. “But if you tell Mercer you took money for those forms, I’ll have to refer your file to Licensing. They can pull your trade card. They can send the Kite back to the dock. Read the last line. This release is conditional until the hearing closes.”
+
+My screwdriver was still in the Kite’s dash tray. I’d left it there the day they locked the gate, thinking I’d be back in ten minutes. I could sign. I could take the Kite home and leave Nia to her morning in Room Two.
+
+I picked up the pen. PORT PROPERTY was printed all the way around the barrel, so you couldn’t even turn it to the good side. I put it down without signing, and it rolled into the fold of the release order.
+
+“Can I have a copy?” I asked.
+
+Hale made me one without asking what for.
+
+I took it to Room Two and set it beside Mercer’s stack. He was putting the day’s papers in order. One of my fake claims had a coffee ring across it, right over the name Bottomley.
+
+“Put me down for eight,” I said.
+
+“Full name?”
+
+I gave it to him. He wrote it on the list in pencil. All the way home I kept thinking how easy it would be to rub out.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text12')">Copy transcript</button>
+    <textarea id="text12" readonly aria-label="Take 12 transcript">Lydia Hale, the port’s lawyer, sent for me at twenty to five. Her office had a glass shelf of little models of the station as it had been built, one ring at a time. The first one had six berths. I could have fit the whole thing in the Kite’s tool locker.
+
+She set a release order in front of me. My hull number was printed across the top. I knew it better than my birthday.
+
+“We can settle the berth charge,” she said. “Your buyer gets his deposit back. You withdraw your claims against the sale and sign to take her as she stands.”
+
+“When?”
+
+“Sign now, and I can have someone meet you at the gate.”
+
+The best towing work went to whoever showed up right after shift change. I could make it to the service slips by then. If I called Jo, she’d come along and insist on testing the kettle before anyone else went aboard.
+
+I found the line where I was supposed to sign.
+
+“What about the Mallow?”
+
+“That’s a separate matter. The inspection report goes in front of Mercer in the morning. If he lifts the hold, the sale stands and she goes to her buyer.”
+
+“Nia sent him the dispatch log.”
+
+“I’ve seen it. The port’s position is that dispatch times can be entered after the fact. We have an inspector’s signed statement placing the Mallow at her berth.”
+
+“You have my signature. I was fixing a heater.”
+
+Hale looked up from the order. She slid it an inch closer.
+
+“You’re free to testify,” she said. “But if you tell Mercer you took money for those forms, I’ll have to refer your file to Licensing. They can pull your trade card. They can send the Kite back to the dock. Read the last line. This release is conditional until the hearing closes.”
+
+My screwdriver was still in the Kite’s dash tray. I’d left it there the day they locked the gate, thinking I’d be back in ten minutes. I could sign. I could take the Kite home and leave Nia to her morning in Room Two.
+
+I picked up the pen. PORT PROPERTY was printed all the way around the barrel, so you couldn’t even turn it to the good side. I put it down without signing, and it rolled into the fold of the release order.
+
+“Can I have a copy?” I asked.
+
+Hale made me one without asking what for.
+
+I took it to Room Two and set it beside Mercer’s stack. He was putting the day’s papers in order. One of my fake claims had a coffee ring across it, right over the name Bottomley.
+
+“Put me down for eight,” I said.
+
+“Full name?”
+
+I gave it to him. He wrote it on the list in pencil. All the way home I kept thinking how easy it would be to rub out.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 13 · <code>13_ELLIE_S06.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 06 (часть 1) · Слушание в Комнате № 2: показания Элли · 2,051 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt13')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt13" readonly aria-label="Take 13 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (13_ELLIE_S06.txt)
+Capture the quiet tension of the hearing room. Deliver “I signed them blank. I knew they were blank. I needed a controller for my tug” plainly and steadily, then hold roughly 1.5 to 2 seconds of silence right after “for my tug” before continuing.
+
+TRANSCRIPT
+In the morning somebody had wedged the hearing room door open with a rubber boot. The room smelled of wet coats. I counted seats on the public side and stopped when I got to Jo. She raised two fingers. I raised two back, and only then noticed I was still wearing my orange work gloves. I clipped them to my belt. The little snap sounded like I’d shut a toolbox in a church.
+
+Nia sat at the end of the table with her bag between her feet. When Mercer called my name I moved up next to her. The microphone had a yellow light on it. I waited for it to turn green, and behind me people began to shift in their seats.
+
+“Yellow means it’s on,” Mercer said.
+
+“Right. Ellie Ward.”
+
+I put my thumb over the signature at the bottom of the inspection report. Hale asked me to move it.
+
+“Is that your signature?”
+
+“Yes.”
+
+“And you say this inspection never happened?”
+
+“I didn’t do it.”
+
+Mercer leaned toward his microphone. “Tell me how you came to sign the report.”
+
+I’d practiced this with Jo in her kitchen. We’d agreed I should open with being eighteen now and having been seventeen when I signed. Both things were true. Sitting there, I could hear how it would sound if I said that first.
+
+“I signed them blank,” I said. “I knew they were blank. I needed a controller for my tug.”
+
+In Jo’s kitchen, that was where the kettle had gone off. In the hearing room nothing did. Out in the corridor, somebody dragged the boot a little farther across the floor.
+
+“A man from Dock Services paid me at the end of a shift. He had the forms on a clipboard. He’d lift the bottom of each page with his thumb so I could reach the signature box. After a few, I told him he could take his thumb away. I knew where the box was.”
+
+Mercer asked whether I could identify him. I could pick him out of a crowd. I’d never read the name on his badge. Then he asked how many sheets, and I said twelve, probably, and somebody behind me sucked in air through their teeth.
+
+“Thank you,” he said. “Stay where you are.”
+
+I’d been gripping the underside of my chair. I made myself let go.</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text13')">Copy transcript</button>
+    <textarea id="text13" readonly aria-label="Take 13 transcript">In the morning somebody had wedged the hearing room door open with a rubber boot. The room smelled of wet coats. I counted seats on the public side and stopped when I got to Jo. She raised two fingers. I raised two back, and only then noticed I was still wearing my orange work gloves. I clipped them to my belt. The little snap sounded like I’d shut a toolbox in a church.
+
+Nia sat at the end of the table with her bag between her feet. When Mercer called my name I moved up next to her. The microphone had a yellow light on it. I waited for it to turn green, and behind me people began to shift in their seats.
+
+“Yellow means it’s on,” Mercer said.
+
+“Right. Ellie Ward.”
+
+I put my thumb over the signature at the bottom of the inspection report. Hale asked me to move it.
+
+“Is that your signature?”
+
+“Yes.”
+
+“And you say this inspection never happened?”
+
+“I didn’t do it.”
+
+Mercer leaned toward his microphone. “Tell me how you came to sign the report.”
+
+I’d practiced this with Jo in her kitchen. We’d agreed I should open with being eighteen now and having been seventeen when I signed. Both things were true. Sitting there, I could hear how it would sound if I said that first.
+
+“I signed them blank,” I said. “I knew they were blank. I needed a controller for my tug.”
+
+In Jo’s kitchen, that was where the kettle had gone off. In the hearing room nothing did. Out in the corridor, somebody dragged the boot a little farther across the floor.
+
+“A man from Dock Services paid me at the end of a shift. He had the forms on a clipboard. He’d lift the bottom of each page with his thumb so I could reach the signature box. After a few, I told him he could take his thumb away. I knew where the box was.”
+
+Mercer asked whether I could identify him. I could pick him out of a crowd. I’d never read the name on his badge. Then he asked how many sheets, and I said twelve, probably, and somebody behind me sucked in air through their teeth.
+
+“Thank you,” he said. “Stay where you are.”
+
+I’d been gripping the underside of my chair. I made myself let go.</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 14 · <code>14_ELLIE_S06.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 06 (часть 2) · Слушание: улики и решение Мерсера · 2,153 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt14')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt14" readonly aria-label="Take 14 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (14_ELLIE_S06.txt)
+Articulate “two-nineteen” clearly when discussing the platform beacon. Keep Hale procedural and Mercer fair and decisive. At the very end, deliver Mercer’s “Chief.” quietly, under his breath, with no smile in his voice.
+
+TRANSCRIPT
+He played the dispatch recording. Hale asked about the time stamps. Venn had sent a note with the log explaining which entries he’d typed himself and which the platform beacon had stamped automatically, and the beacon had picked up the Mallow at two-nineteen. Mercer laid my work order beside the inspection report and asked Hale whose inspection the port was relying on now. She turned the report over to the blank space for a second signature. Then she turned it back. She asked for ten minutes to call her office.
+
+We got nine. She came back and laid three more inspection reports on the table, every one of them signed with my name. “The port has located other reports bearing the same signature,” she said, “and has no objection to their review.”
+
+Mercer called the owners up by hull number. A woman with a cracked phone showed photos of her tug lashed to a contractor’s barge on the day it had supposedly been inspected. A man two seats down held up a tow receipt in a plastic sleeve. I’d skinned two knuckles replacing his battery last winter. He’d paid me before I even got the panel back on.
+
+My signature was on his report, too.
+
+Mercer canceled the sales in the disputed batch. The port would hold the rest of the boats where they were until he had been through every seizure record, one at a time. He cleared the Mallow for release that morning. The inspection was the only reason the port had given for keeping her, and Hale agreed to sign the release right there.
+
+Nia got her bag up onto her shoulder, then sat back down with it when Mercer turned to me.
+
+“Your sale is canceled, Ms. Ward. The berth charge is still open, and I need the original records from your impound. The Kite stays in the dock.”
+
+I looked at the clock. Shift change was in twelve minutes. I’d been keeping track without realizing it.
+
+“Can I get my tools out of her?”
+
+“Have the attendant go with you. Anything else?”
+
+I shook my head. He switched off my microphone himself. When I stood, the badge Jo had stuck on my jacket caught the edge of the table and dropped into his lap. He read it. Then he handed it back with a perfectly straight face and said, “Chief.”</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text14')">Copy transcript</button>
+    <textarea id="text14" readonly aria-label="Take 14 transcript">He played the dispatch recording. Hale asked about the time stamps. Venn had sent a note with the log explaining which entries he’d typed himself and which the platform beacon had stamped automatically, and the beacon had picked up the Mallow at two-nineteen. Mercer laid my work order beside the inspection report and asked Hale whose inspection the port was relying on now. She turned the report over to the blank space for a second signature. Then she turned it back. She asked for ten minutes to call her office.
+
+We got nine. She came back and laid three more inspection reports on the table, every one of them signed with my name. “The port has located other reports bearing the same signature,” she said, “and has no objection to their review.”
+
+Mercer called the owners up by hull number. A woman with a cracked phone showed photos of her tug lashed to a contractor’s barge on the day it had supposedly been inspected. A man two seats down held up a tow receipt in a plastic sleeve. I’d skinned two knuckles replacing his battery last winter. He’d paid me before I even got the panel back on.
+
+My signature was on his report, too.
+
+Mercer canceled the sales in the disputed batch. The port would hold the rest of the boats where they were until he had been through every seizure record, one at a time. He cleared the Mallow for release that morning. The inspection was the only reason the port had given for keeping her, and Hale agreed to sign the release right there.
+
+Nia got her bag up onto her shoulder, then sat back down with it when Mercer turned to me.
+
+“Your sale is canceled, Ms. Ward. The berth charge is still open, and I need the original records from your impound. The Kite stays in the dock.”
+
+I looked at the clock. Shift change was in twelve minutes. I’d been keeping track without realizing it.
+
+“Can I get my tools out of her?”
+
+“Have the attendant go with you. Anything else?”
+
+I shook my head. He switched off my microphone himself. When I stood, the badge Jo had stuck on my jacket caught the edge of the table and dropped into his lap. He read it. Then he handed it back with a perfectly straight face and said, “Chief.”</textarea>
+  </details>
+</article><article>
+  <div class="card-head">
+    <h2>Take 15 · <code>15_ELLIE_S07.txt</code></h2>
+    <span class="badge badge-ellie">ELLIE</span>
+  </div>
+  <small>Сцена 07 · Два причала и новый заказ · 1,991 симв. (с переносом строки)</small>
+  <div><button type="button" onclick="copyField(this,'prompt15')">Copy full AI Studio prompt</button></div>
+  <textarea id="prompt15" readonly aria-label="Take 15 full prompt">Synthesize a single-speaker audiobook performance in natural American English (en-US). Use the selected young adult female voice as Ellie Ward (“Electro”), the first-person narrator, and all human characters. Sound grounded, sharp-witted, observant, and blue-collar—capable with her hands and unintimidated by officials. Speak at a steady conversational pace, roughly 145–155 words per minute, with natural breaths. Let dry humor, pauses, and concrete details carry the tension. Avoid a trailer voice, exaggerated melodrama, or sentimental delivery.
+
+Keep the same voice, accent, pace, and mic distance across all ELLIE takes. Distinguish dialogue with subtle shifts in rhythm and intonation: Jo has a light, teasing edge; Rowan Mercer is calm, measured, and quietly authoritative; Nia Bell is direct, weary, and low-voiced; Lydia Hale is smooth, polite, and even; Thomas Venn is calm and matter-of-fact. Read all dialogue in the same selected voice. Keep the recording dry and intelligible. Leave radio filtering, chimes, and sound effects for editing.
+
+Read only the text after TRANSCRIPT. Speak it verbatim and in order. Do not read the label, these directions, or any extra introduction.
+
+THIS TAKE (15_ELLIE_S07.txt)
+On “Tell them I’m working again,” let Nia finally allow herself a quiet exhale of relief. Bring brisk forward motion to the walk along the slips, and deliver Ellie’s final line “Where do I catch the ride?” with lively curiosity.
+
+TRANSCRIPT
+Nia found her keys in a paper envelope at the impound gate. She shook it once, heard them, and shut her eyes. Then she went down the ramp with her bag bumping her knee while the attendant went to find a ladder.
+
+The Mallow’s engine caught on the second try. Nia rolled down her window and held one slipper up on the sill so I could see it. I held up the badge. She put the slipper away and called dispatch.
+
+“Mallow, you’re clear of the berth,” Venn said. “Good to hear you.”
+
+“Anybody out at the compressor platform this morning?”
+
+“I can ask.”
+
+“Tell them I’m working again.”
+
+She pulled out slowly. There were eleven days of dust on the ledge under her window, and I watched her exhaust stir it. Then the attendant whistled me over. He held the ladder while I climbed up into the Kite and collected my tools. The screwdriver came last, from the dash tray. The handle was still tacky where it had sat in a ring of spilled tea.
+
+I’d spent the last of my tram fare that morning, so I walked the long way around to the service slips, shifting the tool roll from one shoulder to the other the whole way. My phone buzzed. Nia had sent me a job through the tug owners’ co-op: a salvage crew wanted an electrical tech to check the condition of a ship. Day rate, ride out included. In the note she’d written that she’d watched me get a burned-out deck winch running again in a crosswind. As I remembered it, she’d also watched me drop my lunch into the winch housing. She had left that part out.
+
+The ship’s file ran to six pages. On the last one, under DISMANTLING, somebody had stamped PAID IN FULL two years ago.
+
+I called the number on the order.
+
+“Am I looking at the right file?” I asked. “It says you paid to have this ship cut up.”
+
+“Yeah,” the woman said. “That’s why we’d like you to go look at it.”
+
+I set the tool roll down between my feet. A tram slid past, its windows full of warm yellow light, somebody going home in every other seat.
+
+“Okay,” I said. “Where do I catch the ride?”</textarea>
+  <details>
+    <summary>Transcript only (только текст для вставки)</summary>
+    <button type="button" onclick="copyField(this,'text15')">Copy transcript</button>
+    <textarea id="text15" readonly aria-label="Take 15 transcript">Nia found her keys in a paper envelope at the impound gate. She shook it once, heard them, and shut her eyes. Then she went down the ramp with her bag bumping her knee while the attendant went to find a ladder.
+
+The Mallow’s engine caught on the second try. Nia rolled down her window and held one slipper up on the sill so I could see it. I held up the badge. She put the slipper away and called dispatch.
+
+“Mallow, you’re clear of the berth,” Venn said. “Good to hear you.”
+
+“Anybody out at the compressor platform this morning?”
+
+“I can ask.”
+
+“Tell them I’m working again.”
+
+She pulled out slowly. There were eleven days of dust on the ledge under her window, and I watched her exhaust stir it. Then the attendant whistled me over. He held the ladder while I climbed up into the Kite and collected my tools. The screwdriver came last, from the dash tray. The handle was still tacky where it had sat in a ring of spilled tea.
+
+I’d spent the last of my tram fare that morning, so I walked the long way around to the service slips, shifting the tool roll from one shoulder to the other the whole way. My phone buzzed. Nia had sent me a job through the tug owners’ co-op: a salvage crew wanted an electrical tech to check the condition of a ship. Day rate, ride out included. In the note she’d written that she’d watched me get a burned-out deck winch running again in a crosswind. As I remembered it, she’d also watched me drop my lunch into the winch housing. She had left that part out.
+
+The ship’s file ran to six pages. On the last one, under DISMANTLING, somebody had stamped PAID IN FULL two years ago.
+
+I called the number on the order.
+
+“Am I looking at the right file?” I asked. “It says you paid to have this ship cut up.”
+
+“Yeah,” the woman said. “That’s why we’d like you to go look at it.”
+
+I set the tool roll down between my feet. A tram slid past, its windows full of warm yellow light, somebody going home in every other seat.
+
+“Okay,” I said. “Where do I catch the ride?”</textarea>
+  </details>
+</article>
+
+<script>
+async function copyField(button, id) {
+  const field = document.getElementById(id), label = button.textContent;
+  try {
+    await navigator.clipboard.writeText(field.value);
+  } catch (error) {
+    field.closest('details')?.setAttribute('open', '');
+    field.focus();
+    field.select();
+    try {
+      if (!document.execCommand('copy')) throw Error();
+    } catch (error) {
+      button.textContent = 'Selected — press Ctrl+C';
+      return;
+    }
+  }
+  button.textContent = 'Copied';
+  setTimeout(() => button.textContent = label, 1400);
+}
+</script>
+</body>
+</html>

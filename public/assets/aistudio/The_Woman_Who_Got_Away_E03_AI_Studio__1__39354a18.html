@@ -1,0 +1,1630 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Woman Who Got Away · Episode 3 — Озвучка AI Studio</title>
+<style>
+  :root {
+    --bg: #f4f1ea;
+    --surface: #ffffff;
+    --surface-alt: #faf8f3;
+    --border: #d8d0c3;
+    --text: #1f262e;
+    --muted: #56616e;
+    --accent: #22384e;
+    --accent-hover: #172737;
+    --secondary: #3b5978;
+    --secondary-hover: #2c445d;
+    --ok-bg: #e7f4ec;
+    --ok-border: #8ec5a3;
+    --ok-text: #1b5e36;
+    --warn-bg: #fdecec;
+    --warn-border: #e07b7b;
+    --warn-text: #991b1b;
+    --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+    --serif: Georgia, "Times New Roman", serif;
+    --sans: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+
+  * { box-sizing: border-box; }
+
+  body {
+    margin: 0;
+    padding: 0 0 64px;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.55 var(--sans);
+  }
+
+  .topbar {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: rgba(255, 255, 255, 0.96);
+    border-bottom: 1px solid var(--border);
+    backdrop-filter: blur(6px);
+    padding: 10px 18px;
+  }
+
+  .topbar-inner {
+    max-width: 960px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+
+  .nav-pills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+    align-items: center;
+  }
+
+  .nav-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    text-decoration: none;
+    color: var(--text);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 999px;
+    padding: 4px 10px;
+    font-size: 13px;
+    font-weight: 500;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .nav-pill:hover {
+    background: #ebe5d8;
+    border-color: #b7ad9c;
+  }
+
+  .nav-pill.is-done {
+    background: var(--ok-bg);
+    border-color: var(--ok-border);
+    color: var(--ok-text);
+  }
+
+  .nav-dot {
+    width: 7px;
+    height: 7px;
+    border-radius: 50%;
+    background: #b5bcc4;
+  }
+
+  .nav-pill.is-done .nav-dot {
+    background: #23864c;
+  }
+
+  .topbar-actions {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+
+  .progress-label {
+    font-size: 13.5px;
+    font-weight: 600;
+    color: var(--accent);
+  }
+
+  .container {
+    max-width: 960px;
+    margin: 0 auto;
+    padding: 24px 18px 0;
+  }
+
+  header.hero {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 22px 26px;
+    margin-bottom: 20px;
+  }
+
+  header.hero h1 {
+    margin: 0 0 6px;
+    font: 700 26px/1.2 var(--serif);
+    color: var(--accent);
+  }
+
+  .hero-sub {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 15px;
+  }
+
+  .hero-rules {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 12px 16px;
+    font-size: 14.5px;
+    margin-bottom: 14px;
+  }
+
+  .hero-rules p {
+    margin: 0 0 6px;
+  }
+
+  .hero-rules p:last-child {
+    margin-bottom: 0;
+  }
+
+  .hero-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+  }
+
+  .status-banner {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 100;
+    max-width: 420px;
+    background: var(--accent);
+    color: #fff;
+    padding: 11px 16px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 500;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.22);
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(8px);
+    transition: opacity 0.2s, transform 0.2s;
+  }
+
+  .status-banner.show {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .status-banner.warn {
+    background: #991b1b;
+  }
+
+  .card, .panel {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px 24px;
+    margin-bottom: 20px;
+  }
+
+  .card.is-done {
+    border-color: var(--ok-border);
+  }
+
+  .card-top {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 12px;
+  }
+
+  .card-title-group h2 {
+    margin: 4px 0 4px;
+    font: 700 20px/1.25 var(--serif);
+    color: var(--text);
+  }
+
+  .part-badge {
+    display: inline-block;
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--accent);
+    background: #e8eef4;
+    padding: 3px 8px;
+    border-radius: 5px;
+  }
+
+  .file-tag {
+    display: inline-block;
+    font: 12.5px/1.2 var(--mono);
+    color: var(--muted);
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    padding: 2px 7px;
+    border-radius: 4px;
+  }
+
+  .card-controls-right {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+
+  .counter-box {
+    font-size: 13.5px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 10px;
+    color: var(--text);
+  }
+
+  .counter-box.over-limit {
+    background: var(--warn-bg);
+    border-color: var(--warn-border);
+    color: var(--warn-text);
+    font-weight: 700;
+  }
+
+  .counter-val {
+    font-weight: 700;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .counter-expected {
+    color: var(--muted);
+    font-size: 12.5px;
+    margin-left: 4px;
+  }
+
+  .counter-box.over-limit .counter-expected {
+    color: var(--warn-text);
+  }
+
+  .done-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    cursor: pointer;
+    user-select: none;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 5px 11px;
+    font-size: 14px;
+    font-weight: 600;
+  }
+
+  .done-toggle input {
+    width: 16px;
+    height: 16px;
+    accent-color: #1f7a44;
+    cursor: pointer;
+  }
+
+  .limit-warning {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-border);
+    color: var(--warn-text);
+    border-radius: 7px;
+    padding: 9px 13px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-bottom: 12px;
+  }
+
+  .notes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    margin-bottom: 14px;
+  }
+
+  .note-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 13px;
+    font-size: 14px;
+    line-height: 1.48;
+  }
+
+  .note-ru {
+    border-left: 3px solid #3b5978;
+  }
+
+  .note-en {
+    border-left: 3px solid #7a6345;
+  }
+
+  .note-label {
+    font-size: 11.5px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    color: var(--muted);
+    margin-bottom: 4px;
+  }
+
+  .note-box p {
+    margin: 0;
+  }
+
+  .editor-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 6px;
+  }
+
+  .editor-label {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--muted);
+  }
+
+  .btn-link {
+    background: none;
+    border: none;
+    color: var(--secondary);
+    text-decoration: underline;
+    font: 13px var(--sans);
+    cursor: pointer;
+    padding: 2px 4px;
+  }
+
+  .btn-link:hover {
+    color: var(--accent);
+  }
+
+  textarea.narration-area {
+    width: 100%;
+    min-height: 215px;
+    resize: vertical;
+    padding: 13px 14px;
+    font: 16px/1.55 var(--serif);
+    color: var(--text);
+    background: #fcfbf7;
+    border: 1px solid #b5aca0;
+    border-radius: 7px;
+  }
+
+  textarea.narration-area:focus {
+    outline: 2px solid #3b5978;
+    border-color: #3b5978;
+    background: #fff;
+  }
+
+  .btn-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 9px;
+    margin-top: 11px;
+  }
+
+  .btn {
+    appearance: none;
+    border-radius: 7px;
+    padding: 9px 14px;
+    font: 600 14px/1.2 var(--sans);
+    cursor: pointer;
+    border: 1px solid transparent;
+    transition: background 0.15s, border-color 0.15s;
+  }
+
+  .btn-primary {
+    background: var(--accent);
+    color: #fff;
+  }
+
+  .btn-primary:hover {
+    background: var(--accent-hover);
+  }
+
+  .btn-secondary {
+    background: var(--secondary);
+    color: #fff;
+  }
+
+  .btn-secondary:hover {
+    background: var(--secondary-hover);
+  }
+
+  .btn-outline {
+    background: var(--surface);
+    color: var(--text);
+    border-color: #b7ad9c;
+  }
+
+  .btn-outline:hover {
+    background: var(--surface-alt);
+    border-color: #8f8472;
+  }
+
+  .panel h2 {
+    margin: 0 0 8px;
+    font: 700 21px/1.25 var(--serif);
+    color: var(--accent);
+  }
+
+  .panel-lead {
+    margin: 0 0 14px;
+    color: var(--muted);
+    font-size: 14.5px;
+  }
+
+  .insert-item {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 16px;
+    margin-bottom: 14px;
+  }
+
+  .insert-head {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 8px;
+  }
+
+  .insert-title {
+    font-weight: 700;
+    font-size: 15.5px;
+    color: var(--accent);
+  }
+
+  .insert-quote {
+    font: 600 16px/1.45 var(--serif);
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 10px 12px;
+    margin: 0 0 10px;
+    color: var(--text);
+  }
+
+  .insert-notes {
+    margin: 0;
+    padding-left: 18px;
+    font-size: 14px;
+    line-height: 1.5;
+  }
+
+  .insert-notes li {
+    margin-bottom: 4px;
+  }
+
+  .ref-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+    margin-top: 14px;
+  }
+
+  .ref-box {
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 13px 15px;
+    font-size: 14px;
+  }
+
+  .ref-box h3 {
+    margin: 0 0 8px;
+    font-size: 14.5px;
+    color: var(--accent);
+  }
+
+  .ref-box ul {
+    margin: 0;
+    padding-left: 18px;
+  }
+
+  .ref-box li {
+    margin-bottom: 5px;
+  }
+
+  details.global-details {
+    margin-top: 14px;
+    background: var(--surface-alt);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 10px 14px;
+  }
+
+  details.global-details summary {
+    cursor: pointer;
+    font-weight: 600;
+    font-size: 14px;
+    color: var(--accent);
+  }
+
+  details.global-details pre {
+    margin: 10px 0 0;
+    white-space: pre-wrap;
+    font: 13.5px/1.5 var(--sans);
+    color: var(--text);
+  }
+
+  .fallback-modal {
+    position: fixed;
+    inset: 0;
+    z-index: 200;
+    background: rgba(18, 24, 31, 0.55);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 16px;
+  }
+
+  .fallback-modal[hidden] {
+    display: none;
+  }
+
+  .fallback-box {
+    background: #fff;
+    border-radius: 10px;
+    max-width: 620px;
+    width: 100%;
+    padding: 18px 20px;
+    box-shadow: 0 12px 32px rgba(0,0,0,0.28);
+  }
+
+  .fallback-box h3 {
+    margin: 0 0 6px;
+    font-size: 17px;
+    color: var(--warn-text);
+  }
+
+  .fallback-box p {
+    margin: 0 0 10px;
+    font-size: 14px;
+  }
+
+  .fallback-box textarea {
+    width: 100%;
+    height: 160px;
+    font: 14px/1.45 var(--serif);
+    padding: 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    margin-bottom: 10px;
+  }
+
+  @media (max-width: 720px) {
+    .notes-grid, .ref-grid {
+      grid-template-columns: 1fr;
+    }
+    .card, .panel, header.hero {
+      padding: 16px;
+    }
+    .topbar {
+      padding: 8px 12px;
+    }
+  }
+</style>
+</head>
+<body>
+
+<nav class="topbar" aria-label="Навигация по частям">
+  <div class="topbar-inner">
+    <div class="nav-pills">
+      <a class="nav-pill" href="#part-01" id="nav-part-01"><span class="nav-dot" aria-hidden="true"></span>Part 01</a><a class="nav-pill" href="#part-02" id="nav-part-02"><span class="nav-dot" aria-hidden="true"></span>Part 02</a><a class="nav-pill" href="#part-03" id="nav-part-03"><span class="nav-dot" aria-hidden="true"></span>Part 03</a><a class="nav-pill" href="#part-04" id="nav-part-04"><span class="nav-dot" aria-hidden="true"></span>Part 04</a><a class="nav-pill" href="#part-05" id="nav-part-05"><span class="nav-dot" aria-hidden="true"></span>Part 05</a><a class="nav-pill" href="#part-06" id="nav-part-06"><span class="nav-dot" aria-hidden="true"></span>Part 06</a><a class="nav-pill" href="#part-07" id="nav-part-07"><span class="nav-dot" aria-hidden="true"></span>Part 07</a><a class="nav-pill" href="#part-08" id="nav-part-08"><span class="nav-dot" aria-hidden="true"></span>Part 08</a><a class="nav-pill" href="#part-09" id="nav-part-09"><span class="nav-dot" aria-hidden="true"></span>Part 09</a>
+      <a class="nav-pill" href="#inserts-panel">Вставки и радио</a>
+    </div>
+    <div class="topbar-actions">
+      <span class="progress-label" id="progress-label">Озвучено: 0 из 9</span>
+      <button type="button" class="btn btn-outline" style="padding:5px 10px;font-size:13px;" onclick="downloadAllNarration()">Скачать весь дикторский текст</button>
+    </div>
+  </div>
+</nav>
+
+<div class="container">
+  <header class="hero">
+    <h1>The Woman Who Got Away · Episode 3</h1>
+    <p class="hero-sub">Ellie / Electro · Voice: <b>Zephyr</b> · Рабочий лист для ручной озвучки в Google AI Studio (9 частей + монтажная карта)</p>
+    <div class="hero-rules">
+      <p><b>Правила работы в студии:</b> Озвучивайте только текст из редактируемого поля каждой карточки (американский английский, один стабильный ведущий голос Элли на все 9 частей). Не озвучивайте номера частей, названия сцен, имена говорящих вне текста, описания звуков или указания режиссёра.</p>
+      <p><b>Лимит и режиссура:</b> Каждая часть проверена на лимит строго меньше <b>3000 символов</b> (пробелы и переносы учитываются). Кнопка <b>«Копировать режиссуру (EN)»</b> объединяет общую инструкцию <code>GLOBAL PERFORMANCE (EN)</code> и актёрские пометы конкретной сцены.</p>
+    </div>
+    <div class="hero-toolbar">
+      <button type="button" class="btn btn-primary" onclick="downloadAllNarration()">Скачать весь дикторский текст (.txt)</button>
+      <button type="button" class="btn btn-secondary" onclick="copyGlobalPerformance()">Копировать только GLOBAL PERFORMANCE (EN)</button>
+      <button type="button" class="btn btn-outline" onclick="clearDoneFlags()">Сбросить отметки «Озвучено»</button>
+    </div>
+    <details class="global-details">
+      <summary>Показать полный текст GLOBAL PERFORMANCE (EN)</summary>
+      <pre>Read the narration exactly as written, with a natural American English accent using the Zephyr voice (matching Episodes 1–2). Ellie Ward is the first-person storyteller. Keep one stable lead voice and the same voice settings across all nine parts. Ellie is observant, dryly funny, physically practical, and emotionally contained. Use an intimate, conversational delivery at roughly 145–155 words per minute overall. Give consequential lines room to land and move through action beats with clean diction. Avoid trailer-style emphasis, added words, audible stage directions, exaggerated accents, whispers that become unintelligible, and synthetic character voices. Render quoted dialogue as subtle human character shifts within Ellie&#x27;s performance. Keep speaker tags such as “she said” in Ellie&#x27;s narrative register. If a separate production take is used for a quoted voice, retain all the surrounding text and replace only the quoted words in the mix. Play text messages, exhibit labels and docket words in Ellie&#x27;s voice. Keep source-like speech natural and record it clean for optional effects in editing. Aim for brief pauses of about a quarter second inside a thought, about half a second at a serious turn, and up to a beat after a revelation where indicated. Never speak pause lengths aloud. Do not add a fresh opening cadence or trailing sign-off at an intra-scene join. Pronounce Ellie as EL-ee, Ward as WORD, Sera as SAIR-uh, Nia as NEE-uh, Jo as JOE, Venn to rhyme with “ten,” Mallow as MAL-oh, Low Arc as LOH ARK, and collar B as COLL-er BEE. If a returning character&#x27;s pronunciation in Episodes 1–2 differs, use the established series pronunciation.</pre>
+    </details>
+  </header>
+
+  <main>
+    
+    <section class="card" id="part-01" data-index="0">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 01 · SCENE 1</span>
+          <h2>The voice behind the glass</h2>
+          <span class="file-tag">Part_01_Scene_01.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-0">
+            <span class="counter-val" id="counter-0">2031</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 2031)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-0" onchange="toggleDone(0, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-0" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Хук → обрезанный голос Элли → остановка записи → бытовая ирония в лифте → разговор вполголоса. Надпись на экране читает Элли. После «Somewhere with a door» короткая пауза. Сверить вставку A.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Begin close and matter-of-fact. Give the recorded order a brisk, practical urgency and return immediately to Ellie&#x27;s dry live narration on “She hit pause.” Read the pocketless-jacket message plainly as Ellie reads it. Let the elevator detail carry a trace of self-mockery. Sera’s “Somewhere with a door” should be quiet and definite. Let the last sentence settle.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-0" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(0)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-0" class="narration-area" spellcheck="false" oninput="onTextEdit(0)">I found Sera in a witness booth, listening to them play my voice.
+
+“Close that lock. Nobody else comes through here.”
+
+She hit pause. Behind the glass her face stayed still, but her eyes slid to my reflection in the booth window.
+
+It had been eleven days since the Long Measure, and since she’d walked off that ship with her recorder under her arm. That morning I’d gotten a message with a station berth number and six words.
+
+Bring the jacket without the pockets.
+
+I understood it before I’d finished reading. Hearing rooms don’t like pockets. She wanted me to walk in with nothing anyone could say I’d hidden.
+
+So I was wearing the plain black jacket Jo had lent me, and I’d made it as far as the station elevator before I tried to shove my hands into pockets that weren’t there. The lift was full. I rode up with my arms at my sides, like somebody had called me to attention.
+
+Sera slid the booth door open.
+
+“You heard it,” she said.
+
+“Play what comes before.”
+
+She dropped back into her seat and dragged a finger to the left end of the sound bar. The line stopped against her fingertip. Nothing came before it. The file began on my first word.
+
+“That’s all they sent.”
+
+Under the player, the port administration had listed it as an exhibit: Request to close the Low Arc evacuation route. Speaker identified as Ellie Ward.
+
+I tried to scroll back. All I managed was to highlight the word route in blue.
+
+“They’ve cut it so it sounds like I shut Low Arc’s way out,” I said. “Listen to the clamp. That was the stern of the Long Measure. We were loading people onto tugs.”
+
+“I know where you were.”
+
+She said it quietly enough that I looked down at her. On the bench beside her sat the little recorder she’d taken off the ship, tucked under a folded station map, her hand resting on the map.
+
+“Can we play yours?”
+
+“Somewhere with a door.”
+
+She glanced up at the booth’s open ceiling, then at the other people waiting with folders on their knees. I looked up too. I’d been able to hear my own voice from halfway down the corridor.</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(0)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(0)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(0)">Скачать TXT (Part_01_Scene_01.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-02" data-index="1">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 02 · SCENE 2</span>
+          <h2>The empty run</h2>
+          <span class="file-tag">Part_02_Scene_02.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-1">
+            <span class="counter-val" id="counter-1">2340</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 2340)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-1" onchange="toggleDone(1, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-1" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Ниа в гарнитуре, Элли и Сера у стекла. Время прибытия и отсечку вылета произнести ясно. Пауза после amber/hold короткая. Закончить на собранном решении Элли.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Keep the dock passage moving, with a dry smile in Nia&#x27;s “Are you using the same minutes we use out here?” Switch to practical urgency on “until three” and give “two thirty” a small weight. Return to Ellie for the notice and keep the procedural details lucid. Finish “Let’s hear what you’ve got” on a decision, not a question.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-1" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(1)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-1" class="narration-area" spellcheck="false" oninput="onTextEdit(1)">At the end of the corridor the floor widened into a viewing bay, with a strip of window running from my shoulders down to my boots. The Mallow was still out there. I knew her by the chipped patch below the pilot’s glass. When we’d come in, Nia had asked if I wanted her to wait, and I’d said, “Give me ten minutes.”
+
+Her voice came over my headset. “Are you using the same minutes we use out here?”
+
+“You can go. I’ll find another ride.”
+
+“I can’t go. I’m waiting on a flight release. Low Arc, if they’ll give it to me.”
+
+I stepped up to the glass. Nia had taken the freight rack out of her cabin and put in two rows of seats with straps across them. One strap hung nearly to the floor and swung each time she nudged the tug on her thrusters.
+
+“Who are you picking up?” I asked.
+
+“People they’ve moved to the holding pier since your run. I’ve signed for as many as I can carry.”
+
+Sera came close enough to hear through the spare side of the headset. I held it out, and she pressed it to her ear.
+
+“Nia,” she said. “Who takes them off the tug?”
+
+“City side has a receiving team. I can send you the duty number. They’ve got their pier until three. If I haven’t cleared this berth by two thirty, I won’t make the handoff.”
+
+“Please do.”
+
+Sera’s fingers stayed on the earpiece after Nia finished. Out on the dock, the Mallow’s berth signal went amber.
+
+“That’s the hold,” Nia said. “They keep offering me a slot if I file for a different destination.”
+
+Nobody said anything. Outside, a deckhand was hooking the loose straps onto the empty seats.
+
+I took out my phone and read the hearing notice again. Sera was listed as the applicant. My name only appeared in the administration’s exhibit, under Request to close the Low Arc evacuation route. There was a little box I could tick to send a correction. It could sit in a file until next week. The panel met at two to hear Sera’s request for emergency relief. The Mallow was the first flight waiting on their decision.
+
+“You sent for me when you saw this,” I said.
+
+“I sent for you when I saw whose name they’d put on it.”
+
+She gave the earpiece back. In the glass I could see the pin on my borrowed jacket. Jo had taken the little lightning bolt off my work jacket and stuck it on this one, crooked. I straightened it while I read the notice one last time.
+
+“Let’s hear what you’ve got,” I said.</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(1)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(1)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(1)">Скачать TXT (Part_02_Scene_02.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-03" data-index="2">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 03 · SCENE 3</span>
+          <h2>Collar B — the playback</h2>
+          <span class="file-tag">Part_03_Scene_03A.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-2">
+            <span class="counter-val" id="counter-2">1629</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 1629)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-2" onchange="toggleDone(2, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-2" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Живой рассказ Элли, затем архивный голос Серы и полная архивная команда Элли. Дребезг и воздух только в монтаже. После «toward A» не делать длинного затемнения. Сверить вставки A и B.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Start with the recorder and the two layers of information clearly distinguished. Give six forty-one the weight of evidence. Keep Sera&#x27;s call sign calm, operational and precise at seven twenty-three. Pick up slightly through the foot, bag and widening gap. Give the full Ellie quote as a quick safety order. Carry the last sentence through the engine pulling away, ready to continue the same scene.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-2" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(2)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-2" class="narration-area" spellcheck="false" oninput="onTextEdit(2)">Sera found a consultation room with a solid ceiling. She laid her recorder flat on the table and angled its speaker away from the door.
+
+First she played the port radio reading out a restriction issued while the Long Measure was coming in. It barred civilian evacuees from landing at port berths and suspended clearances for new pickup runs to Low Arc. The entry was stamped six forty-one that morning. I opened the docket and found the same time in the signature block. The ban took effect on signature. Low Arc itself had already been shut by the time Sera brought those people to port. This order was about where they could go.
+
+She moved forward in the log.
+
+“Long Measure, work collar B. Transfer still in progress. Logging it at seven twenty-three in the morning.”
+
+Something rattled in the speaker. I remembered it louder.
+
+A man with one foot on each ship. The rubber lip between the two rings starting to show. The tug working itself loose, and the man turning back for a canvas bag. When I yelled, he pulled his last foot onto the tug, I passed him the bag, and I got my fingers out of the gap.
+
+On the recording Jo said something I couldn’t make out. I knew where she was, braced beside the manual shutoff. I remembered holding the rail with my free hand because I didn’t know what I’d do with it if I let go.
+
+Then there I was.
+
+“Everybody’s clear. Close that lock. Nobody else comes through here.”
+
+The shutter ground across. A little rush of air, just before it caught. Through the hull you could hear the gray tug’s engine pulling away, and then Sera calling Nia as she walked the last eleven people back toward A.</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(2)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(2)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(2)">Скачать TXT (Part_03_Scene_03A.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-04" data-index="3">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 04 · SCENE 3</span>
+          <h2>Collar B — the witness</h2>
+          <span class="file-tag">Part_04_Scene_03B.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-3">
+            <span class="counter-val" id="counter-3">1370</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 1370)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-3" onchange="toggleDone(3, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-3" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Стык после движения к узлу A. «Everybody’s clear» здесь живая Элли. Сера спокойно защищает личные данные. Перед «Then it’s me» выдержать один такт и не повышать громкость.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Continue from the recorder sequence with no fresh scene reset. Say “Sera stopped playback” quietly and clearly. Ellie&#x27;s live repeat of “Everybody’s clear” should be thoughtful. Make the forty-two-minute comparison easy to follow. Sera speaks about the woman with care, leaving a small beat after “She’d written it on her hand.” Give Ellie one beat before “Then it’s me” and play the decision straight.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-3" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(3)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-3" class="narration-area" spellcheck="false" oninput="onTextEdit(3)">Sera stopped playback.
+
+“Everybody’s clear,” I said. “That’s the sentence they cut.”
+
+“Yes.”
+
+“The ban was signed at six forty-one. The log puts me at collar B at seven twenty-three. Give the panel both times. The ban had already been in force for forty-two minutes.”
+
+“They’ll ask what happened in those forty-two minutes,” she said. “They’ll ask for everything in between.”
+
+She looked down at the recorder. Her thumbnail was pressed into a dent in the casing, hard enough that I wondered how long she’d been doing it.
+
+“Do you remember the woman on the second stretcher?” she said. “The one who couldn’t finish a sentence. She couldn’t make the crew understand her, so I read out the address she wanted them to take her to if she went under before they could reach her son. It’s on this recording.”
+
+I remembered the red doors, and the last edge of a stretcher disappearing through them.
+
+“She used the same address again when they asked where to send her bag,” Sera said. “She’d written it on her hand. She asked me to make sure it reached her son and nobody else.”
+
+She took the recorder off the table.
+
+“That’s why it can’t be me in the witness chair. They’d ask me for the log and the names, and I’d have to choose between the law and her. You were there, and you don’t have the list.”
+
+I knew what the lawyer would ask me next. I said it anyway.
+
+“Then it’s me.”</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(3)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(3)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(3)">Скачать TXT (Part_04_Scene_03B.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-05" data-index="4">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 05 · SCENE 4</span>
+          <h2>The witness chair</h2>
+          <span class="file-tag">Part_05_Scene_04.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-4">
+            <span class="counter-val" id="counter-4">2464</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 2464)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-4" onchange="toggleDone(4, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-4" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Репетиция постепенно становится признанием. После «I ran it low» — короткая запись Серы, остальное чистыми голосами. Скрипы отдельно, шёпот Серы разборчив. После смеха вернуться к делу.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Begin practically, as if laying out the rehearsal chairs. Keep the low call-sign excerpt brief. Let Ellie&#x27;s admission start carefully, then speak the facts plainly. Deliver “Objection noted” dry and quick. Leave room for the second squeak and Sera&#x27;s intelligible deadpan whisper. Bring the final line back to concentration.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-4" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(4)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-4" class="narration-area" spellcheck="false" oninput="onTextEdit(4)">The rehearsal room had a table, a lamp, and four chairs. Three were lined up facing the fourth, the way the panel would face me. I took the fourth. Its seat had a split in it that caught the back of my trousers. Sera sat in the middle of the three and set the recorder on the table.
+
+I laid two sheets of paper beside it. On the first I’d written the times for the excerpt. The second was the witness sheet, with the name line still blank.
+
+“Start here,” I said, and put a finger at seven twenty-three.
+
+Sera moved my finger a little to the left. “Give them the whole call sign.”
+
+I ran it low. There it was: Long Measure, work collar B. Then I let it play past our planned stop. The speaker hissed, and a voice began reading out an address. There was a hitch before the apartment number, as if she’d lifted a finger to count floors. Sera hit stop.
+
+“That comes next.”
+
+I slid the time sheet over. She drew a bracket around the new start and stop and wrote public beside it. On the back she wrote full log, sealed review.
+
+“The station auditor plays the original in a locked room,” she said. “The administration gets the times we’re relying on, and a chance to challenge them. If they want more, the auditor takes the request to the panel.”
+
+“That works for the recording,” I said.
+
+“Then their lawyer asks why anyone should take your word for what happened at B. He’s got the inspection reports from the tug hearings.”
+
+I’d rehearsed my answer on the walk over. Every version began with somebody else: the broker who’d called, the clerk who’d told me everybody did it. When I opened my mouth, Sera waited to see which one I’d put in front of me first.
+
+“My name is Ellie Ward.” I looked at the blank line on the witness sheet. “I signed blank port inspection forms. A man from Dock Services paid me for it.”
+
+Sera uncapped her pen and wrote my name on the line. Then she turned the page over, and I could see she’d left me room for the rest.
+
+I sat back. The chair gave a long, descending squeak.
+
+“Objection noted,” I told it.
+
+Sera waited until I shifted again and the chair squeaked a second time. Then she leaned over the table and whispered straight down at it. “I told you to let me do the talking.”
+
+The laugh came out louder than it had any right to. I planted both feet on the floor and held on to the seat, and the chair went quiet. Sera was looking at the sheet again, but the pen in her hand was shaking.
+
+“All right,” I said. “Go from the beginning.”</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(4)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(4)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(4)">Скачать TXT (Part_05_Scene_04.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-06" data-index="5">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 06 · SCENE 5</span>
+          <h2>One copy</h2>
+          <span class="file-tag">Part_06_Scene_05.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-5">
+            <span class="counter-val" id="counter-5">1992</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 1992)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-5" onchange="toggleDone(5, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-5" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Юрист предлагает сделку спокойным голосом. Сера отказывает без нажима. Пауза после «It was the only copy». Замок сейфа и звонок — отдельные звуки, без новых реплик.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Read the office scene low and close, allowing the stillness to accumulate. Make counsel sound reasonably persuasive and businesslike. Keep Sera&#x27;s refusal soft and final, with a slight separation between the two sentences. Give “It was the only copy” room. The hearing bell belongs in post, after the locker moment.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-5" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(5)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-5" class="narration-area" spellcheck="false" oninput="onTextEdit(5)">The station auditor’s office had a door that wouldn’t open until the one behind you had shut. She left me outside with a paper cup and a table bolted to the floor. Sera went in with the recorder in one hand. Through the glass I watched her ask where to put it, and the auditor moved her own coffee aside and cleared a square of desk.
+
+I’d just gotten the plastic lid to sit right on my cup when the administration’s lawyer came around the corner. He was carrying a sheet with a crease down the middle. He waited for Sera to come out, then laid it on the table between us.
+
+“My office is prepared to waive any penalties for your part in the unlicensed transfers,” he said to her. “I can leave this with you.”
+
+Sera unfolded the sheet. Her finger went all the way down to the signature line, then back up a paragraph.
+
+“Read what they want,” she said, and turned it to me.
+
+They wanted the complete passenger manifest and every piece of onward contact information. I thought of the woman on the stretcher and her son’s address written on her hand. I set the cup down before it buckled.
+
+Sera pushed the sheet back across. “I can give the station a record of the flight. I won’t give your office a list of where people went.”
+
+“You understand I’m taking the offer with me.”
+
+She folded the paper along the crease he’d made and held it out. He took it by the end farthest from her hand.
+
+After he left, Sera stood at the glass looking in at the recorder. The auditor came out a little later with an evidence packet. She could certify the extract and send it into the hearing, she said, and she asked Sera to check both time marks one more time. Sera did. Then Sera asked where the original would go.
+
+The auditor pointed to the evidence locker behind her desk. Sera watched her carry the recorder all the way there and shut the door on it. It was the only copy. She looked at that door a second longer than she needed to. By the time she turned back, the bell for the hearing had already sounded.</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(5)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(5)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(5)">Скачать TXT (Part_06_Scene_05.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-07" data-index="6">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 07 · SCENE 6</span>
+          <h2>The public record — the exhibit</h2>
+          <span class="file-tag">Part_07_Scene_06A.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-6">
+            <span class="counter-val" id="counter-6">1866</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 1866)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-6" onchange="toggleDone(6, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-6" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Имя и «Here» произнести обычным голосом. Повтор записи через зал собирать из тех же дублей. В момент вопроса «Who was clear?» вернуться к живому слушанию. К следующему файлу сохранить тембр и акустику.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Begin formal and intimate at the microphone. Say “Ellie Ward” once, steady even if the body is tense. Read “Here” as a single ordinary word. Differentiate the chair, counsel and the archived voices by intention. Preserve the recorded timing and urgency from Part 03. After “Who was clear?”, answer as a witness reconstructing an action. End the answer ready for counsel&#x27;s next question.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-6" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(6)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-6" class="narration-area" spellcheck="false" oninput="onTextEdit(6)">The chair asked me to state my name. I leaned toward the microphone and heard my cuff scrape the table through every speaker in the room.
+
+“Ellie Ward.”
+
+The clerk entered my name on the witness list. Sera’s was already on the first page, beside Applicant.
+
+On the wall behind her, the administration’s exhibit had stopped on the last word of my voice. “Here,” in white capitals. They’d cropped off the timestamp. Cut that way, it sounded as if I’d shut a door on a whole district.
+
+“May we hear the lines on either side of it?” I asked.
+
+Counsel for the administration stood. “Will that require opening the full log?”
+
+“No,” the chair said. “The full log stays sealed. The independent auditor has verified both the sequence and the clock.” She laid a finger on the auditor’s report. “Clerk, begin one exchange earlier.”
+
+The clerk put the signed civilian evacuation ban on the screen beside the transcript. I read its timestamp twice. Six forty-one. Then the recording started.
+
+“Long Measure, work collar B. Transfer still in progress. Logging it at seven twenty-three in the morning.”
+
+The gray tug’s clamp rattled through the ceiling speakers. I remembered the strip of rubber showing at the seam, the man pulling his foot back, his hand coming through the gap for the canvas bag. Jo at the manual shutoff.
+
+Then my voice. “Everybody’s clear. Close that lock. Nobody else comes through here.”
+
+The shutter scraped across and seated with a thud. Over the rush of air came Sera’s voice, calling Nia. The clerk stopped playback. A man in the front row took off his glasses, and I could hear him folding them, one arm and then the other.
+
+“Who was clear?” the chair asked.
+
+“Everybody on that crossing. The clamp was giving way, so we shut B. We still had eleven people aboard. The gray tug pulled away, we sent the eleven to collar A, and the Bay Runner took them.”</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(6)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(6)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(6)">Скачать TXT (Part_07_Scene_06A.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-08" data-index="7">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 08 · SCENE 6</span>
+          <h2>The public record — the testimony and ruling</h2>
+          <span class="file-tag">Part_08_Scene_06B.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-7">
+            <span class="counter-val" id="counter-7">1721</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 1721)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-7" onchange="toggleDone(7, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-7" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Сдвиг стакана отдельно от голоса. В признании выделить ясностью «blank», без покаянного надрыва. Решение холодновато-деловое. Финальную строку произносит секретарь.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Continue at the same microphone distance and energy. Counsel&#x27;s question is precise, the chair&#x27;s option to decline is neutral, and Ellie chooses to answer in her own time. Leave a brief beat before “I’ll answer.” Speak “blank” plainly. State the ruling in a measured human voice and keep “Dispatch acknowledges receipt” a simple live confirmation. Do not voice an extra dispatch response.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-7" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(7)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-7" class="narration-area" spellcheck="false" oninput="onTextEdit(7)">Counsel kept his eyes on the screen. “You’re asking us to take your word for what happened at that lock, Ms. Ward. Have you ever signed a port inspection report you knew to be incomplete?”
+
+I could see where the question was heading. I’d looked at those forms again that morning. There was more white on the pages than ink, plenty of room for what other people had put there later.
+
+“Ms. Ward, you may decline to answer,” the chair said.
+
+I moved my water glass away from the microphone. My hand had started to shake, and I didn’t want anyone mistaking the rattle for something it wasn’t.
+
+“I’ll answer. I knew the inspection forms were blank when I signed them. A man from Dock Services paid me. One of those signatures ended up on a report saying the Mallow had been abandoned at her berth. I never made that inspection.”
+
+The clerk waited to see which word to write. Counsel had said incomplete. I’d said blank. She wrote blank.
+
+The chair turned a page. “The underlying log and the passenger information stay under seal. We have enough to rule on the emergency motion.”
+
+I watched the clerk’s cursor blink in the empty order field.
+
+“The port signed the civilian evacuation ban forty-two minutes before the exchange logged at collar B. Ms. Ward was speaking about that lock. Effective immediately, I stay the ban and direct dispatch to process the pending release for the Mallow. The evacuation ban goes to a full hearing. Any finding of individual responsibility will have to wait.”
+
+The clerk sent the order to dispatch while we were still in our chairs. An acknowledgment came back before anyone had gathered their papers. She leaned in to make sure she’d read it right.
+
+“Dispatch acknowledges receipt,” she said.</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(7)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(7)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(7)">Скачать TXT (Part_08_Scene_06B.txt)</button>
+      </div>
+    </section>
+    
+    <section class="card" id="part-09" data-index="8">
+      <div class="card-top">
+        <div class="card-title-group">
+          <span class="part-badge">PART 09 · SCENE 7</span>
+          <h2>One name</h2>
+          <span class="file-tag">Part_09_Scene_07.txt</span>
+        </div>
+        <div class="card-controls-right">
+          <div class="counter-box" id="counter-box-8">
+            <span class="counter-val" id="counter-8">2918</span>
+            <span class="counter-limit">/ &lt; 3000 симв.</span>
+            <span class="counter-expected">(эталон: 2918)</span>
+          </div>
+          <label class="done-toggle" title="Отметить часть как озвученную">
+            <input type="checkbox" id="done-8" onchange="toggleDone(8, this.checked)">
+            <span>Озвучено</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="limit-warning" id="warning-8" role="alert" hidden>
+        Внимание: длина текста достигла или превысила 3000 символов (требуется строго меньше 3000). Сократите блок перед вставкой в AI Studio.
+      </div>
+
+      <div class="notes-grid">
+        <div class="note-box note-ru">
+          <div class="note-label">Режиссура и смена подачи (RU)</div>
+          <p>Мягкое прощание, сухая шутка Джо. На радио Ниа и Венн звучат как люди. «Ellie Ward» в момент разрешения — спокойно и уверенно. Зелёный сигнал, выход за кольцо и закрытие связи сводятся отдельно.</p>
+        </div>
+        <div class="note-box note-en">
+          <div class="note-label">Интонация сцены (EN — добавляется к GLOBAL PERFORMANCE)</div>
+          <p>Start warmer and understated. Keep Sera&#x27;s farewell short and let Jo&#x27;s humor bring a little warmth without losing the clock. Make the departure deadline audible without rushing. On the final “Ellie Ward,” use the same natural voice as at the hearing, now assured and quietly purposeful. Let the final sentence land simply after the tug is clear.</p>
+        </div>
+      </div>
+
+      <div class="editor-header">
+        <label for="text-8" class="editor-label">Текст только для озвучки (редактируемый, без заголовков и тегов)</label>
+        <button type="button" class="btn-link" onclick="resetPartText(8)" title="Вернуть исходный эталонный текст">Сбросить к эталону</button>
+      </div>
+      <textarea id="text-8" class="narration-area" spellcheck="false" oninput="onTextEdit(8)">Sera’s gate was on the far side of the concourse. I walked with her until the announcements began calling her flight. A line formed at the reader, then stalled when a passenger stopped to zip up a child’s coat. We waited while everyone squeezed around them.
+
+“What are you going to do when they call you back?” I asked.
+
+“Come back.”
+
+“And do I get to know where you’re going this time?”
+
+Sera reached into her coat. For an instant I expected the recorder. She took out a boarding pass, turned it over, and tapped a number printed near the edge.
+
+“This will reach me when we land.”
+
+I saved the number. When I looked up, she was watching to see what name I’d put it under. I turned the screen so she could read it.
+
+“Sera,” she said. “That’ll work.”
+
+She put the pass through the reader. On the other side she turned and raised two fingers, the same little signal she’d given me once across the passage on the Long Measure, when both her hands were full. I raised mine. Then somebody wheeled a suitcase between us, and she was gone into the boarding tunnel.
+
+The clerk had given me a slip with a time to come back in the morning and answer some more questions about the other inspection reports. I folded it and put it in my boot. The borrowed jacket had nowhere else to keep it.
+
+Jo was waiting by the dock stairs with my work jacket and the tools I’d left with her. We tried a clean swap, but my headset cord had slid down my sleeve, and we stood halfway up the stairs, in everybody’s way, while she fished it out. By the time we were done, she was holding her own jacket with the little lightning bolt still stuck to it. She pulled the pin off and pressed it into my hand.
+
+“You can keep that,” she said.
+
+“It’s mine.”
+
+“I know. I thought I’d try being generous.”
+
+I pinned it on my collar, straight this time.
+
+Through the glass, the Mallow was still waiting on her release. Nia’s deckhand had buckled every empty seat and was standing behind the pilot’s chair. The clock above the berth read one minute to two thirty. Nia saw us and tapped one finger against her headset.
+
+I put mine on. “Dispatch has the order,” she said. “They still need a name on the request. Someone on this side to answer for the pickup.”
+
+I knew the kind of box she meant. Once I’d filled three of them in before breakfast, with names that weren’t mine.
+
+Venn came onto the channel. “Name for the release?”
+
+I could see Nia at the controls, her pink slippers on the dash above her knees. Jo held my tool belt while I pushed my hand all the way down into a pocket that was finally mine.
+
+“Ellie Ward,” I said. “Release for the Mallow. Low Arc pickup.”
+
+Venn read it back. The light above the berth went green with the clock still on the same minute. Nia lifted one of the slippers off the dash and held it up to the window while the tug began to move.
+
+The Mallow cleared the ring with a few seconds left. Only then did I close the channel.</textarea>
+
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="copyPartText(8)">Копировать текст</button>
+        <button type="button" class="btn btn-secondary" onclick="copyPartDirection(8)">Копировать режиссуру (EN)</button>
+        <button type="button" class="btn btn-outline" onclick="downloadPartTxt(8)">Скачать TXT (Part_09_Scene_07.txt)</button>
+      </div>
+    </section>
+    
+
+    <section class="panel" id="inserts-panel">
+      <h2>Вставки и радио (Монтажная карта)</h2>
+      <p class="panel-lead">Изолированные чистые реплики предназначены для замены или наложения соответствующего звука при монтаже. <b>Не дописывайте их к последовательности из девяти частей</b> — в основном прогоне эти реплики уже встроены в нужные места.</p>
+
+      <div class="insert-item">
+        <div class="insert-head">
+          <span class="insert-title">A. Элли на архивной записи (чистый исходник)</span>
+          <button type="button" class="btn btn-primary" onclick="copyInsert('ellie')">Копировать реплику</button>
+        </div>
+        <blockquote class="insert-quote" id="insert-ellie">Everybody’s clear. Close that lock. Nobody else comes through here.</blockquote>
+        <ul class="insert-notes">
+          <li><b>Part 01:</b> В дикторском тексте уже стоит урезанная версия <i>«Close that lock. Nobody else comes through here.»</i> Если используете исходник из Эпизода 2 или одну чистую переозвученную реплику, отрежьте начало и оставьте вход точно на <i>«Close»</i> (зритель ещё не должен слышать <i>«Everybody’s clear»</i>). Из кабинки — слегка узкий диапазон, короткая акустика, оборвать на паузе. Без вокодера.</li>
+          <li><b>Part 03:</b> После <i>«Then there I was.»</i> вставить полную реплику через маленький динамик диктофона, сохранив разборчивость <i>«Everybody’s clear»</i>. В Part 04 в живом повторе Элли <i>«“Everybody’s clear,” I said»</i> эффект записи не применять.</li>
+          <li><b>Part 07:</b> После <i>«Then my voice.»</i> вставить тот же полный дубль с лёгкой окраской потолочных динамиков зала.</li>
+        </ul>
+      </div>
+
+      <div class="insert-item">
+        <div class="insert-head">
+          <span class="insert-title">B. Сера на архивной записи (чистый исходник)</span>
+          <button type="button" class="btn btn-primary" onclick="copyInsert('sera')">Копировать реплику</button>
+        </div>
+        <blockquote class="insert-quote" id="insert-sera">Long Measure, work collar B. Transfer still in progress. Logging it at seven twenty-three in the morning.</blockquote>
+        <ul class="insert-notes">
+          <li><b>Part 03:</b> Сразу после <i>«She moved forward in the log.»</i> в обработке динамика диктофона.</li>
+          <li><b>Part 05:</b> Сокращённое <i>«Long Measure, work collar B.»</i> после <i>«I ran it low. There it was:»</i> — тихий фрагмент того же исходника при отделении на монтаже (живой голос Элли до и после оставить чистым).</li>
+          <li><b>Part 07:</b> Сразу после <i>«Then the recording started.»</i> — тот же дубль через динамики зала с точным сохранением времени.</li>
+        </ul>
+      </div>
+
+      <div class="ref-grid">
+        <div class="ref-box">
+          <h3>C–D. Живая связь и порядок работы с дублями</h3>
+          <ul>
+            <li><b>Живая связь (Part 02 и Part 09):</b> Лёгкая окраска гарнитуры на монтаже для слышимых реплик Нии и вопроса Венна <i>«Name for the release?»</i> (Part 09). Элли подаёт имя в живой микрофон.</li>
+            <li><b>Реплики в зале и финале:</b> <i>«Dispatch acknowledges receipt,»</i> (Part 08) произносит секретарь в зале; <i>«Venn read it back.»</i> (Part 09) — дикторское повествование Элли, отдельной ответной реплики диспетчерской нет.</li>
+            <li><b>Работа с исходниками:</b> Сначала проверьте, сохранились ли чистые дубли Элли и Серы из Эпизода 2. Если нет — запишите по одному чистому человеческому дублю каждой исходной реплики и используйте одну и ту же дорожку во всех появлениях, вырезав дублирующее чтение из основного прогона.</li>
+          </ul>
+        </div>
+        <div class="ref-box">
+          <h3>Голоса, тракт и фоновые звуки</h3>
+          <ul>
+            <li><b>Элли:</b> Основной голос повествования, живых реплик, сообщений и надписей. В архивной записи тембр тот же, но реакция быстрее и собраннее.</li>
+            <li><b>Сера:</b> Ровнее, собраннее и немного тише Элли; в сцене со вторыми носилками смягчить голос без мелодрамы.</li>
+            <li><b>Ниа и Джо:</b> У Нии — практичность, сухая усмешка в начале и нажим на время; у Джо — тёплая сухая насмешка.</li>
+            <li><b>Зал и диспетчерская:</b> Юрист — вежливо и деловито; председательница — спокойно и весомо; секретарь — коротко и ясно; Венн — естественный голос диспетчера с лёгким сужением частот при монтаже.</li>
+            <li><b>Отдельные дорожки:</b> Звуки стула, клапана, замка, движения воздуха и помещения монтируются отдельно.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+</div>
+
+<div class="status-banner" id="status-banner" role="status" aria-live="polite"></div>
+
+<div class="fallback-modal" id="fallback-modal" hidden>
+  <div class="fallback-box">
+    <h3>Ручное копирование (нажмите Ctrl+C)</h3>
+    <p>Браузер ограничил автоматическую запись в буфер обмена для локального файла. Текст уже выделен ниже — нажмите <b>Ctrl+C</b>, затем закройте окно.</p>
+    <textarea id="fallback-textarea" readonly></textarea>
+    <button type="button" class="btn btn-primary" onclick="closeFallbackModal()">Закрыть</button>
+  </div>
+</div>
+
+<script type="application/json" id="episode-data">{"globalPerfEn": "Read the narration exactly as written, with a natural American English accent using the Zephyr voice (matching Episodes 1–2). Ellie Ward is the first-person storyteller. Keep one stable lead voice and the same voice settings across all nine parts. Ellie is observant, dryly funny, physically practical, and emotionally contained. Use an intimate, conversational delivery at roughly 145–155 words per minute overall. Give consequential lines room to land and move through action beats with clean diction. Avoid trailer-style emphasis, added words, audible stage directions, exaggerated accents, whispers that become unintelligible, and synthetic character voices. Render quoted dialogue as subtle human character shifts within Ellie's performance. Keep speaker tags such as “she said” in Ellie's narrative register. If a separate production take is used for a quoted voice, retain all the surrounding text and replace only the quoted words in the mix. Play text messages, exhibit labels and docket words in Ellie's voice. Keep source-like speech natural and record it clean for optional effects in editing. Aim for brief pauses of about a quarter second inside a thought, about half a second at a serious turn, and up to a beat after a revelation where indicated. Never speak pause lengths aloud. Do not add a fresh opening cadence or trailing sign-off at an intra-scene join. Pronounce Ellie as EL-ee, Ward as WORD, Sera as SAIR-uh, Nia as NEE-uh, Jo as JOE, Venn to rhyme with “ten,” Mallow as MAL-oh, Low Arc as LOH ARK, and collar B as COLL-er BEE. If a returning character's pronunciation in Episodes 1–2 differs, use the established series pronunciation.", "parts": [{"id": "part-01", "num": "01", "scene": "SCENE 1", "title": "The voice behind the glass", "txtName": "Part_01_Scene_01.txt", "expectedChars": 2031, "perfEn": "Begin close and matter-of-fact. Give the recorded order a brisk, practical urgency and return immediately to Ellie's dry live narration on “She hit pause.” Read the pocketless-jacket message plainly as Ellie reads it. Let the elevator detail carry a trace of self-mockery. Sera’s “Somewhere with a door” should be quiet and definite. Let the last sentence settle.", "dirRu": "Хук → обрезанный голос Элли → остановка записи → бытовая ирония в лифте → разговор вполголоса. Надпись на экране читает Элли. После «Somewhere with a door» короткая пауза. Сверить вставку A.", "narration": "I found Sera in a witness booth, listening to them play my voice.\n\n“Close that lock. Nobody else comes through here.”\n\nShe hit pause. Behind the glass her face stayed still, but her eyes slid to my reflection in the booth window.\n\nIt had been eleven days since the Long Measure, and since she’d walked off that ship with her recorder under her arm. That morning I’d gotten a message with a station berth number and six words.\n\nBring the jacket without the pockets.\n\nI understood it before I’d finished reading. Hearing rooms don’t like pockets. She wanted me to walk in with nothing anyone could say I’d hidden.\n\nSo I was wearing the plain black jacket Jo had lent me, and I’d made it as far as the station elevator before I tried to shove my hands into pockets that weren’t there. The lift was full. I rode up with my arms at my sides, like somebody had called me to attention.\n\nSera slid the booth door open.\n\n“You heard it,” she said.\n\n“Play what comes before.”\n\nShe dropped back into her seat and dragged a finger to the left end of the sound bar. The line stopped against her fingertip. Nothing came before it. The file began on my first word.\n\n“That’s all they sent.”\n\nUnder the player, the port administration had listed it as an exhibit: Request to close the Low Arc evacuation route. Speaker identified as Ellie Ward.\n\nI tried to scroll back. All I managed was to highlight the word route in blue.\n\n“They’ve cut it so it sounds like I shut Low Arc’s way out,” I said. “Listen to the clamp. That was the stern of the Long Measure. We were loading people onto tugs.”\n\n“I know where you were.”\n\nShe said it quietly enough that I looked down at her. On the bench beside her sat the little recorder she’d taken off the ship, tucked under a folded station map, her hand resting on the map.\n\n“Can we play yours?”\n\n“Somewhere with a door.”\n\nShe glanced up at the booth’s open ceiling, then at the other people waiting with folders on their knees. I looked up too. I’d been able to hear my own voice from halfway down the corridor."}, {"id": "part-02", "num": "02", "scene": "SCENE 2", "title": "The empty run", "txtName": "Part_02_Scene_02.txt", "expectedChars": 2340, "perfEn": "Keep the dock passage moving, with a dry smile in Nia's “Are you using the same minutes we use out here?” Switch to practical urgency on “until three” and give “two thirty” a small weight. Return to Ellie for the notice and keep the procedural details lucid. Finish “Let’s hear what you’ve got” on a decision, not a question.", "dirRu": "Ниа в гарнитуре, Элли и Сера у стекла. Время прибытия и отсечку вылета произнести ясно. Пауза после amber/hold короткая. Закончить на собранном решении Элли.", "narration": "At the end of the corridor the floor widened into a viewing bay, with a strip of window running from my shoulders down to my boots. The Mallow was still out there. I knew her by the chipped patch below the pilot’s glass. When we’d come in, Nia had asked if I wanted her to wait, and I’d said, “Give me ten minutes.”\n\nHer voice came over my headset. “Are you using the same minutes we use out here?”\n\n“You can go. I’ll find another ride.”\n\n“I can’t go. I’m waiting on a flight release. Low Arc, if they’ll give it to me.”\n\nI stepped up to the glass. Nia had taken the freight rack out of her cabin and put in two rows of seats with straps across them. One strap hung nearly to the floor and swung each time she nudged the tug on her thrusters.\n\n“Who are you picking up?” I asked.\n\n“People they’ve moved to the holding pier since your run. I’ve signed for as many as I can carry.”\n\nSera came close enough to hear through the spare side of the headset. I held it out, and she pressed it to her ear.\n\n“Nia,” she said. “Who takes them off the tug?”\n\n“City side has a receiving team. I can send you the duty number. They’ve got their pier until three. If I haven’t cleared this berth by two thirty, I won’t make the handoff.”\n\n“Please do.”\n\nSera’s fingers stayed on the earpiece after Nia finished. Out on the dock, the Mallow’s berth signal went amber.\n\n“That’s the hold,” Nia said. “They keep offering me a slot if I file for a different destination.”\n\nNobody said anything. Outside, a deckhand was hooking the loose straps onto the empty seats.\n\nI took out my phone and read the hearing notice again. Sera was listed as the applicant. My name only appeared in the administration’s exhibit, under Request to close the Low Arc evacuation route. There was a little box I could tick to send a correction. It could sit in a file until next week. The panel met at two to hear Sera’s request for emergency relief. The Mallow was the first flight waiting on their decision.\n\n“You sent for me when you saw this,” I said.\n\n“I sent for you when I saw whose name they’d put on it.”\n\nShe gave the earpiece back. In the glass I could see the pin on my borrowed jacket. Jo had taken the little lightning bolt off my work jacket and stuck it on this one, crooked. I straightened it while I read the notice one last time.\n\n“Let’s hear what you’ve got,” I said."}, {"id": "part-03", "num": "03", "scene": "SCENE 3", "title": "Collar B — the playback", "txtName": "Part_03_Scene_03A.txt", "expectedChars": 1629, "perfEn": "Start with the recorder and the two layers of information clearly distinguished. Give six forty-one the weight of evidence. Keep Sera's call sign calm, operational and precise at seven twenty-three. Pick up slightly through the foot, bag and widening gap. Give the full Ellie quote as a quick safety order. Carry the last sentence through the engine pulling away, ready to continue the same scene.", "dirRu": "Живой рассказ Элли, затем архивный голос Серы и полная архивная команда Элли. Дребезг и воздух только в монтаже. После «toward A» не делать длинного затемнения. Сверить вставки A и B.", "narration": "Sera found a consultation room with a solid ceiling. She laid her recorder flat on the table and angled its speaker away from the door.\n\nFirst she played the port radio reading out a restriction issued while the Long Measure was coming in. It barred civilian evacuees from landing at port berths and suspended clearances for new pickup runs to Low Arc. The entry was stamped six forty-one that morning. I opened the docket and found the same time in the signature block. The ban took effect on signature. Low Arc itself had already been shut by the time Sera brought those people to port. This order was about where they could go.\n\nShe moved forward in the log.\n\n“Long Measure, work collar B. Transfer still in progress. Logging it at seven twenty-three in the morning.”\n\nSomething rattled in the speaker. I remembered it louder.\n\nA man with one foot on each ship. The rubber lip between the two rings starting to show. The tug working itself loose, and the man turning back for a canvas bag. When I yelled, he pulled his last foot onto the tug, I passed him the bag, and I got my fingers out of the gap.\n\nOn the recording Jo said something I couldn’t make out. I knew where she was, braced beside the manual shutoff. I remembered holding the rail with my free hand because I didn’t know what I’d do with it if I let go.\n\nThen there I was.\n\n“Everybody’s clear. Close that lock. Nobody else comes through here.”\n\nThe shutter ground across. A little rush of air, just before it caught. Through the hull you could hear the gray tug’s engine pulling away, and then Sera calling Nia as she walked the last eleven people back toward A."}, {"id": "part-04", "num": "04", "scene": "SCENE 3", "title": "Collar B — the witness", "txtName": "Part_04_Scene_03B.txt", "expectedChars": 1370, "perfEn": "Continue from the recorder sequence with no fresh scene reset. Say “Sera stopped playback” quietly and clearly. Ellie's live repeat of “Everybody’s clear” should be thoughtful. Make the forty-two-minute comparison easy to follow. Sera speaks about the woman with care, leaving a small beat after “She’d written it on her hand.” Give Ellie one beat before “Then it’s me” and play the decision straight.", "dirRu": "Стык после движения к узлу A. «Everybody’s clear» здесь живая Элли. Сера спокойно защищает личные данные. Перед «Then it’s me» выдержать один такт и не повышать громкость.", "narration": "Sera stopped playback.\n\n“Everybody’s clear,” I said. “That’s the sentence they cut.”\n\n“Yes.”\n\n“The ban was signed at six forty-one. The log puts me at collar B at seven twenty-three. Give the panel both times. The ban had already been in force for forty-two minutes.”\n\n“They’ll ask what happened in those forty-two minutes,” she said. “They’ll ask for everything in between.”\n\nShe looked down at the recorder. Her thumbnail was pressed into a dent in the casing, hard enough that I wondered how long she’d been doing it.\n\n“Do you remember the woman on the second stretcher?” she said. “The one who couldn’t finish a sentence. She couldn’t make the crew understand her, so I read out the address she wanted them to take her to if she went under before they could reach her son. It’s on this recording.”\n\nI remembered the red doors, and the last edge of a stretcher disappearing through them.\n\n“She used the same address again when they asked where to send her bag,” Sera said. “She’d written it on her hand. She asked me to make sure it reached her son and nobody else.”\n\nShe took the recorder off the table.\n\n“That’s why it can’t be me in the witness chair. They’d ask me for the log and the names, and I’d have to choose between the law and her. You were there, and you don’t have the list.”\n\nI knew what the lawyer would ask me next. I said it anyway.\n\n“Then it’s me.”"}, {"id": "part-05", "num": "05", "scene": "SCENE 4", "title": "The witness chair", "txtName": "Part_05_Scene_04.txt", "expectedChars": 2464, "perfEn": "Begin practically, as if laying out the rehearsal chairs. Keep the low call-sign excerpt brief. Let Ellie's admission start carefully, then speak the facts plainly. Deliver “Objection noted” dry and quick. Leave room for the second squeak and Sera's intelligible deadpan whisper. Bring the final line back to concentration.", "dirRu": "Репетиция постепенно становится признанием. После «I ran it low» — короткая запись Серы, остальное чистыми голосами. Скрипы отдельно, шёпот Серы разборчив. После смеха вернуться к делу.", "narration": "The rehearsal room had a table, a lamp, and four chairs. Three were lined up facing the fourth, the way the panel would face me. I took the fourth. Its seat had a split in it that caught the back of my trousers. Sera sat in the middle of the three and set the recorder on the table.\n\nI laid two sheets of paper beside it. On the first I’d written the times for the excerpt. The second was the witness sheet, with the name line still blank.\n\n“Start here,” I said, and put a finger at seven twenty-three.\n\nSera moved my finger a little to the left. “Give them the whole call sign.”\n\nI ran it low. There it was: Long Measure, work collar B. Then I let it play past our planned stop. The speaker hissed, and a voice began reading out an address. There was a hitch before the apartment number, as if she’d lifted a finger to count floors. Sera hit stop.\n\n“That comes next.”\n\nI slid the time sheet over. She drew a bracket around the new start and stop and wrote public beside it. On the back she wrote full log, sealed review.\n\n“The station auditor plays the original in a locked room,” she said. “The administration gets the times we’re relying on, and a chance to challenge them. If they want more, the auditor takes the request to the panel.”\n\n“That works for the recording,” I said.\n\n“Then their lawyer asks why anyone should take your word for what happened at B. He’s got the inspection reports from the tug hearings.”\n\nI’d rehearsed my answer on the walk over. Every version began with somebody else: the broker who’d called, the clerk who’d told me everybody did it. When I opened my mouth, Sera waited to see which one I’d put in front of me first.\n\n“My name is Ellie Ward.” I looked at the blank line on the witness sheet. “I signed blank port inspection forms. A man from Dock Services paid me for it.”\n\nSera uncapped her pen and wrote my name on the line. Then she turned the page over, and I could see she’d left me room for the rest.\n\nI sat back. The chair gave a long, descending squeak.\n\n“Objection noted,” I told it.\n\nSera waited until I shifted again and the chair squeaked a second time. Then she leaned over the table and whispered straight down at it. “I told you to let me do the talking.”\n\nThe laugh came out louder than it had any right to. I planted both feet on the floor and held on to the seat, and the chair went quiet. Sera was looking at the sheet again, but the pen in her hand was shaking.\n\n“All right,” I said. “Go from the beginning.”"}, {"id": "part-06", "num": "06", "scene": "SCENE 5", "title": "One copy", "txtName": "Part_06_Scene_05.txt", "expectedChars": 1992, "perfEn": "Read the office scene low and close, allowing the stillness to accumulate. Make counsel sound reasonably persuasive and businesslike. Keep Sera's refusal soft and final, with a slight separation between the two sentences. Give “It was the only copy” room. The hearing bell belongs in post, after the locker moment.", "dirRu": "Юрист предлагает сделку спокойным голосом. Сера отказывает без нажима. Пауза после «It was the only copy». Замок сейфа и звонок — отдельные звуки, без новых реплик.", "narration": "The station auditor’s office had a door that wouldn’t open until the one behind you had shut. She left me outside with a paper cup and a table bolted to the floor. Sera went in with the recorder in one hand. Through the glass I watched her ask where to put it, and the auditor moved her own coffee aside and cleared a square of desk.\n\nI’d just gotten the plastic lid to sit right on my cup when the administration’s lawyer came around the corner. He was carrying a sheet with a crease down the middle. He waited for Sera to come out, then laid it on the table between us.\n\n“My office is prepared to waive any penalties for your part in the unlicensed transfers,” he said to her. “I can leave this with you.”\n\nSera unfolded the sheet. Her finger went all the way down to the signature line, then back up a paragraph.\n\n“Read what they want,” she said, and turned it to me.\n\nThey wanted the complete passenger manifest and every piece of onward contact information. I thought of the woman on the stretcher and her son’s address written on her hand. I set the cup down before it buckled.\n\nSera pushed the sheet back across. “I can give the station a record of the flight. I won’t give your office a list of where people went.”\n\n“You understand I’m taking the offer with me.”\n\nShe folded the paper along the crease he’d made and held it out. He took it by the end farthest from her hand.\n\nAfter he left, Sera stood at the glass looking in at the recorder. The auditor came out a little later with an evidence packet. She could certify the extract and send it into the hearing, she said, and she asked Sera to check both time marks one more time. Sera did. Then Sera asked where the original would go.\n\nThe auditor pointed to the evidence locker behind her desk. Sera watched her carry the recorder all the way there and shut the door on it. It was the only copy. She looked at that door a second longer than she needed to. By the time she turned back, the bell for the hearing had already sounded."}, {"id": "part-07", "num": "07", "scene": "SCENE 6", "title": "The public record — the exhibit", "txtName": "Part_07_Scene_06A.txt", "expectedChars": 1866, "perfEn": "Begin formal and intimate at the microphone. Say “Ellie Ward” once, steady even if the body is tense. Read “Here” as a single ordinary word. Differentiate the chair, counsel and the archived voices by intention. Preserve the recorded timing and urgency from Part 03. After “Who was clear?”, answer as a witness reconstructing an action. End the answer ready for counsel's next question.", "dirRu": "Имя и «Here» произнести обычным голосом. Повтор записи через зал собирать из тех же дублей. В момент вопроса «Who was clear?» вернуться к живому слушанию. К следующему файлу сохранить тембр и акустику.", "narration": "The chair asked me to state my name. I leaned toward the microphone and heard my cuff scrape the table through every speaker in the room.\n\n“Ellie Ward.”\n\nThe clerk entered my name on the witness list. Sera’s was already on the first page, beside Applicant.\n\nOn the wall behind her, the administration’s exhibit had stopped on the last word of my voice. “Here,” in white capitals. They’d cropped off the timestamp. Cut that way, it sounded as if I’d shut a door on a whole district.\n\n“May we hear the lines on either side of it?” I asked.\n\nCounsel for the administration stood. “Will that require opening the full log?”\n\n“No,” the chair said. “The full log stays sealed. The independent auditor has verified both the sequence and the clock.” She laid a finger on the auditor’s report. “Clerk, begin one exchange earlier.”\n\nThe clerk put the signed civilian evacuation ban on the screen beside the transcript. I read its timestamp twice. Six forty-one. Then the recording started.\n\n“Long Measure, work collar B. Transfer still in progress. Logging it at seven twenty-three in the morning.”\n\nThe gray tug’s clamp rattled through the ceiling speakers. I remembered the strip of rubber showing at the seam, the man pulling his foot back, his hand coming through the gap for the canvas bag. Jo at the manual shutoff.\n\nThen my voice. “Everybody’s clear. Close that lock. Nobody else comes through here.”\n\nThe shutter scraped across and seated with a thud. Over the rush of air came Sera’s voice, calling Nia. The clerk stopped playback. A man in the front row took off his glasses, and I could hear him folding them, one arm and then the other.\n\n“Who was clear?” the chair asked.\n\n“Everybody on that crossing. The clamp was giving way, so we shut B. We still had eleven people aboard. The gray tug pulled away, we sent the eleven to collar A, and the Bay Runner took them.”"}, {"id": "part-08", "num": "08", "scene": "SCENE 6", "title": "The public record — the testimony and ruling", "txtName": "Part_08_Scene_06B.txt", "expectedChars": 1721, "perfEn": "Continue at the same microphone distance and energy. Counsel's question is precise, the chair's option to decline is neutral, and Ellie chooses to answer in her own time. Leave a brief beat before “I’ll answer.” Speak “blank” plainly. State the ruling in a measured human voice and keep “Dispatch acknowledges receipt” a simple live confirmation. Do not voice an extra dispatch response.", "dirRu": "Сдвиг стакана отдельно от голоса. В признании выделить ясностью «blank», без покаянного надрыва. Решение холодновато-деловое. Финальную строку произносит секретарь.", "narration": "Counsel kept his eyes on the screen. “You’re asking us to take your word for what happened at that lock, Ms. Ward. Have you ever signed a port inspection report you knew to be incomplete?”\n\nI could see where the question was heading. I’d looked at those forms again that morning. There was more white on the pages than ink, plenty of room for what other people had put there later.\n\n“Ms. Ward, you may decline to answer,” the chair said.\n\nI moved my water glass away from the microphone. My hand had started to shake, and I didn’t want anyone mistaking the rattle for something it wasn’t.\n\n“I’ll answer. I knew the inspection forms were blank when I signed them. A man from Dock Services paid me. One of those signatures ended up on a report saying the Mallow had been abandoned at her berth. I never made that inspection.”\n\nThe clerk waited to see which word to write. Counsel had said incomplete. I’d said blank. She wrote blank.\n\nThe chair turned a page. “The underlying log and the passenger information stay under seal. We have enough to rule on the emergency motion.”\n\nI watched the clerk’s cursor blink in the empty order field.\n\n“The port signed the civilian evacuation ban forty-two minutes before the exchange logged at collar B. Ms. Ward was speaking about that lock. Effective immediately, I stay the ban and direct dispatch to process the pending release for the Mallow. The evacuation ban goes to a full hearing. Any finding of individual responsibility will have to wait.”\n\nThe clerk sent the order to dispatch while we were still in our chairs. An acknowledgment came back before anyone had gathered their papers. She leaned in to make sure she’d read it right.\n\n“Dispatch acknowledges receipt,” she said."}, {"id": "part-09", "num": "09", "scene": "SCENE 7", "title": "One name", "txtName": "Part_09_Scene_07.txt", "expectedChars": 2918, "perfEn": "Start warmer and understated. Keep Sera's farewell short and let Jo's humor bring a little warmth without losing the clock. Make the departure deadline audible without rushing. On the final “Ellie Ward,” use the same natural voice as at the hearing, now assured and quietly purposeful. Let the final sentence land simply after the tug is clear.", "dirRu": "Мягкое прощание, сухая шутка Джо. На радио Ниа и Венн звучат как люди. «Ellie Ward» в момент разрешения — спокойно и уверенно. Зелёный сигнал, выход за кольцо и закрытие связи сводятся отдельно.", "narration": "Sera’s gate was on the far side of the concourse. I walked with her until the announcements began calling her flight. A line formed at the reader, then stalled when a passenger stopped to zip up a child’s coat. We waited while everyone squeezed around them.\n\n“What are you going to do when they call you back?” I asked.\n\n“Come back.”\n\n“And do I get to know where you’re going this time?”\n\nSera reached into her coat. For an instant I expected the recorder. She took out a boarding pass, turned it over, and tapped a number printed near the edge.\n\n“This will reach me when we land.”\n\nI saved the number. When I looked up, she was watching to see what name I’d put it under. I turned the screen so she could read it.\n\n“Sera,” she said. “That’ll work.”\n\nShe put the pass through the reader. On the other side she turned and raised two fingers, the same little signal she’d given me once across the passage on the Long Measure, when both her hands were full. I raised mine. Then somebody wheeled a suitcase between us, and she was gone into the boarding tunnel.\n\nThe clerk had given me a slip with a time to come back in the morning and answer some more questions about the other inspection reports. I folded it and put it in my boot. The borrowed jacket had nowhere else to keep it.\n\nJo was waiting by the dock stairs with my work jacket and the tools I’d left with her. We tried a clean swap, but my headset cord had slid down my sleeve, and we stood halfway up the stairs, in everybody’s way, while she fished it out. By the time we were done, she was holding her own jacket with the little lightning bolt still stuck to it. She pulled the pin off and pressed it into my hand.\n\n“You can keep that,” she said.\n\n“It’s mine.”\n\n“I know. I thought I’d try being generous.”\n\nI pinned it on my collar, straight this time.\n\nThrough the glass, the Mallow was still waiting on her release. Nia’s deckhand had buckled every empty seat and was standing behind the pilot’s chair. The clock above the berth read one minute to two thirty. Nia saw us and tapped one finger against her headset.\n\nI put mine on. “Dispatch has the order,” she said. “They still need a name on the request. Someone on this side to answer for the pickup.”\n\nI knew the kind of box she meant. Once I’d filled three of them in before breakfast, with names that weren’t mine.\n\nVenn came onto the channel. “Name for the release?”\n\nI could see Nia at the controls, her pink slippers on the dash above her knees. Jo held my tool belt while I pushed my hand all the way down into a pocket that was finally mine.\n\n“Ellie Ward,” I said. “Release for the Mallow. Low Arc pickup.”\n\nVenn read it back. The light above the berth went green with the clock still on the same minute. Nia lifted one of the slippers off the dash and held it up to the window while the tug began to move.\n\nThe Mallow cleared the ring with a few seconds left. Only then did I close the channel."}], "inserts": {"ellie": "Everybody’s clear. Close that lock. Nobody else comes through here.", "sera": "Long Measure, work collar B. Transfer still in progress. Logging it at seven twenty-three in the morning."}}</script>
+<script>
+(function() {
+  const STORAGE_KEY = 'twgwa_e03_done_v1';
+  const LIMIT = 3000;
+  let episodeData = null;
+  let statusTimer = null;
+
+  try {
+    episodeData = JSON.parse(document.getElementById('episode-data').textContent);
+  } catch (e) {
+    console.error('Ошибка чтения данных эпизода:', e);
+  }
+
+  function showStatus(msg, isWarn) {
+    const banner = document.getElementById('status-banner');
+    banner.textContent = msg;
+    banner.className = 'status-banner show' + (isWarn ? ' warn' : '');
+    if (statusTimer) clearTimeout(statusTimer);
+    statusTimer = setTimeout(() => {
+      banner.className = 'status-banner';
+    }, 2800);
+  }
+
+  function openFallbackModal(text) {
+    const modal = document.getElementById('fallback-modal');
+    const ta = document.getElementById('fallback-textarea');
+    ta.value = text;
+    modal.hidden = false;
+    ta.focus();
+    ta.select();
+    try {
+      ta.setSelectionRange(0, ta.value.length);
+    } catch (e) {}
+  }
+
+  window.closeFallbackModal = function() {
+    document.getElementById('fallback-modal').hidden = true;
+  };
+
+  function legacyCopy(text) {
+    const ta = document.createElement('textarea');
+    ta.value = text;
+    ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed';
+    ta.style.top = '0';
+    ta.style.left = '-9999px';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus();
+    ta.select();
+    try {
+      ta.setSelectionRange(0, ta.value.length);
+    } catch (e) {}
+    let ok = false;
+    try {
+      ok = document.execCommand('copy');
+    } catch (e) {
+      ok = false;
+    }
+    document.body.removeChild(ta);
+    return ok;
+  }
+
+  window.copyTextSafe = async function(text, label) {
+    if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
+      try {
+        await navigator.clipboard.writeText(text);
+        showStatus('Скопировано: ' + label, false);
+        return;
+      } catch (err) {
+        // Переход к запасному способу для file://
+      }
+    }
+    if (legacyCopy(text)) {
+      showStatus('Скопировано: ' + label, false);
+    } else {
+      openFallbackModal(text);
+      showStatus('Выделено — нажмите Ctrl+C для копирования', true);
+    }
+  };
+
+  window.onTextEdit = function(idx) {
+    const ta = document.getElementById('text-' + idx);
+    const len = ta.value.length;
+    const counterEl = document.getElementById('counter-' + idx);
+    const boxEl = document.getElementById('counter-box-' + idx);
+    const warnEl = document.getElementById('warning-' + idx);
+
+    counterEl.textContent = String(len);
+    if (len >= LIMIT) {
+      boxEl.classList.add('over-limit');
+      warnEl.hidden = false;
+    } else {
+      boxEl.classList.remove('over-limit');
+      warnEl.hidden = true;
+    }
+  };
+
+  window.resetPartText = function(idx) {
+    if (!episodeData || !episodeData.parts[idx]) return;
+    const ta = document.getElementById('text-' + idx);
+    ta.value = episodeData.parts[idx].narration;
+    onTextEdit(idx);
+    showStatus('Текст Part ' + episodeData.parts[idx].num + ' восстановлен к эталону', false);
+  };
+
+  window.copyPartText = function(idx) {
+    const ta = document.getElementById('text-' + idx);
+    const p = episodeData.parts[idx];
+    copyTextSafe(ta.value, 'текст Part ' + p.num + ' (' + ta.value.length + ' симв.)');
+  };
+
+  window.copyPartDirection = function(idx) {
+    const p = episodeData.parts[idx];
+    const dirText =
+      'GLOBAL PERFORMANCE (EN)\n' +
+      episodeData.globalPerfEn +
+      '\n\nPART ' + p.num + ' · ' + p.scene + ' · ' + p.title + '\n' +
+      'PERFORMANCE (EN): ' + p.perfEn;
+    copyTextSafe(dirText, 'режиссура EN для Part ' + p.num);
+  };
+
+  window.copyGlobalPerformance = function() {
+    copyTextSafe(episodeData.globalPerfEn, 'GLOBAL PERFORMANCE (EN)');
+  };
+
+  window.copyInsert = function(key) {
+    const text = episodeData.inserts[key];
+    const title = key === 'ellie' ? 'реплика Элли (вставка A)' : 'реплика Серы (вставка B)';
+    copyTextSafe(text, title);
+  };
+
+  function triggerDownload(filename, content) {
+    const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  window.downloadPartTxt = function(idx) {
+    const p = episodeData.parts[idx];
+    const ta = document.getElementById('text-' + idx);
+    triggerDownload(p.txtName, ta.value);
+    showStatus('Скачан файл ' + p.txtName, false);
+  };
+
+  window.downloadAllNarration = function() {
+    const chunks = episodeData.parts.map((_, idx) => document.getElementById('text-' + idx).value);
+    const combined = chunks.join('\n\n');
+    triggerDownload('The_Woman_Who_Got_Away_E03_Full_Narration.txt', combined);
+    showStatus('Скачан объединённый дикторский текст (' + combined.length + ' симв.)', false);
+  };
+
+  function loadDoneState() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (!raw) return {};
+      return JSON.parse(raw) || {};
+    } catch (e) {
+      return {};
+    }
+  }
+
+  function saveDoneState(state) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {
+      // Игнорируем, если localStorage запрещён в режиме file://
+    }
+  }
+
+  function applyDoneUI(idx, isDone) {
+    const p = episodeData.parts[idx];
+    const cb = document.getElementById('done-' + idx);
+    const card = document.getElementById(p.id);
+    const nav = document.getElementById('nav-' + p.id);
+    if (cb) cb.checked = !!isDone;
+    if (card) card.classList.toggle('is-done', !!isDone);
+    if (nav) nav.classList.toggle('is-done', !!isDone);
+  }
+
+  function updateProgress() {
+    let count = 0;
+    episodeData.parts.forEach((_, idx) => {
+      const cb = document.getElementById('done-' + idx);
+      if (cb && cb.checked) count++;
+    });
+    document.getElementById('progress-label').textContent = 'Озвучено: ' + count + ' из ' + episodeData.parts.length;
+  }
+
+  window.toggleDone = function(idx, isDone) {
+    const state = loadDoneState();
+    state[String(idx)] = !!isDone;
+    saveDoneState(state);
+    applyDoneUI(idx, isDone);
+    updateProgress();
+  };
+
+  window.clearDoneFlags = function() {
+    saveDoneState({});
+    episodeData.parts.forEach((_, idx) => applyDoneUI(idx, false));
+    updateProgress();
+    showStatus('Отметки «Озвучено» сброшены', false);
+  };
+
+  // Инициализация точных текстов и состояний при загрузке
+  if (episodeData && Array.isArray(episodeData.parts)) {
+    const saved = loadDoneState();
+    episodeData.parts.forEach((p, idx) => {
+      const ta = document.getElementById('text-' + idx);
+      if (ta) {
+        ta.value = p.narration;
+        onTextEdit(idx);
+      }
+      applyDoneUI(idx, !!saved[String(idx)]);
+    });
+    updateProgress();
+  }
+})();
+</script>
+</body>
+</html>
